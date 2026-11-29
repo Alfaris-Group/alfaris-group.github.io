@@ -1,0 +1,56 @@
+plugins {
+    id "com.android.application"
+}
+
+def ksFile = rootProject.file("release.jks")
+
+android {
+    namespace "com.alfarislabs.sarraf"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.alfarislabs.sarraf"
+        minSdk 24
+        targetSdk 34
+        versionCode 3
+        versionName "1.0.0"
+    }
+
+    signingConfigs {
+        release {
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword System.getenv("SARRAF_KS_PASS")
+                keyAlias System.getenv("SARRAF_KEY_ALIAS") ?: "sarraf"
+                keyPassword System.getenv("SARRAF_KEY_PASS") ?: System.getenv("SARRAF_KS_PASS")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig ksFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.11.0"
+    implementation "androidx.core:core:1.13.1"
+    implementation "androidx.work:work-runtime:2.9.1"
+}

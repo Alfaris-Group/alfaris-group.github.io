@@ -1,0 +1,83 @@
+name: Re-sign Noor and Oven Timer with the Alfaris Labs key
+
+# One-off job: Noor and Oven Timer were signed with older keys that are no
+# longer available. This re-signs the existing APKs with the shared Alfaris
+# Labs key (the same key as Sarraf, Ally and Amar Hisab), so every app now
+# uses one key. Users must uninstall the old Noor/Oven once before installing.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/resign-apks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: resign-apks
+  cancel-in-progress: false
+
+jobs:
+  resign:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Re-sign APKs
+        env:
+          KS_B64: ${{ secrets.SARRAF_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.SARRAF_KS_PASS }}
+        run: |
+          set -euo pipefail
+          test -n "$KS_B64" && test -n "$KS_PASS"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          echo "build-tools: $BT"
+          echo "$KS_B64" | base64 -d > /tmp/release.jks
+          mkdir -p /tmp/out
+          for APK in apps/noor/noor.apk apps/oven/oven.apk; do
+            NAME=$(basename "$APK")
+            cp "$APK" /tmp/in.apk
+            zip -q -d /tmp/in.apk 'META-INF/*.SF' 'META-INF/*.RSA' 'META-INF/*.DSA' 'META-INF/*.EC' 'META-INF/MANIFEST.MF' || true
+            "$BT/zipalign" -f -p 4 /tmp/in.apk /tmp/aligned.apk
+            "$BT/apksigner" sign --ks /tmp/release.jks --ks-key-alias sarraf \
+              --ks-pass env:KS_PASS --key-pass env:KS_PASS \
+              --out "/tmp/out/$NAME" /tmp/aligned.apk
+            "$BT/apksigner" verify --verbose --print-certs "/tmp/out/$NAME" | head -20
+          done
+          rm -f /tmp/release.jks
+
+      - name: Publish re-signed APKs
+        run: |
+          set -e
+          git config user.name "resign-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git reset -q --hard origin/main
+            cp /tmp/out/noor.apk apps/noor/noor.apk
+            cp /tmp/out/oven.apk apps/oven/oven.apk
+            python3 - <<'EOF'
+          import json, hashlib, os
+          p = 'apps.json'
+          d = json.load(open(p, encoding='utf-8'))
+          for a in d['apps']:
+              f = a.get('file')
+              if a.get('id') in ('noor', 'oven') and f and os.path.exists(f):
+                  b = open(f, 'rb').read()
+                  a['sha256'] = hashlib.sha256(b).hexdigest()
+                  n = len(b)
+                  a['size'] = f"{n/1048576:.1f} MB" if n >= 1048576 else f"{round(n/1024)} KB"
+          json.dump(d, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+          open(p, 'a').write('\n')
+          EOF
+            printf '{"signedWith":"alfaris-labs (sarraf) key","at":"%s"}\n' "$(date -u +%FT%TZ)" > apps/resign.json
+            git add apps/noor/noor.apk apps/oven/oven.apk apps.json apps/resign.json
+            git commit -q -m "Re-sign Noor and Oven Timer with the Alfaris Labs key [skip ci]" || exit 0
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1

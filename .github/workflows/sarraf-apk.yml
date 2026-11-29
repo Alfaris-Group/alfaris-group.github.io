@@ -1,0 +1,118 @@
+name: Build Sarraf APK
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "android/sarraf/**"
+      - "sarraf/index.html"
+      - ".github/workflows/sarraf-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sarraf-apk
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Bundle the web app into the APK
+        run: |
+          mkdir -p android/sarraf/app/src/main/assets/www
+          cp sarraf/index.html sarraf/icon-192.png sarraf/icon-512.png android/sarraf/app/src/main/assets/www/
+
+      - name: Signing key
+        env:
+          KS_B64: ${{ secrets.SARRAF_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.SARRAF_KS_PASS }}
+        run: |
+          # Release key lives only in repository secrets (never in the repo).
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
+            echo "$KS_B64" | base64 -d > android/sarraf/release.jks
+            echo "SIGN=release" >> "$GITHUB_ENV"
+          else
+            echo "SIGN=debug" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build APK
+        working-directory: android/sarraf
+        env:
+          SARRAF_KS_PASS: ${{ secrets.SARRAF_KS_PASS }}
+          SARRAF_KEY_PASS: ${{ secrets.SARRAF_KS_PASS }}
+          SARRAF_KEY_ALIAS: sarraf
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace 2>&1 | tee "$GITHUB_WORKSPACE/build.log"
+
+      - name: Publish APK to the site
+        run: |
+          set -e
+          APK=android/sarraf/app/build/outputs/apk/release/app-release.apk
+          mkdir -p apps/sarraf
+          cp "$APK" /tmp/sarraf.apk
+          rm -f android/sarraf/release.jks
+          git config user.name "sarraf-build-bot"
+          git config user.email "actions@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            git fetch origin main && git reset -q --hard origin/main
+            if [ "$SIGN" = "release" ]; then OUT=apps/sarraf/sarraf.apk; rm -f apps/sarraf/sarraf-test.apk; else OUT=apps/sarraf/sarraf-test.apk; fi
+            cp /tmp/sarraf.apk "$OUT"
+            SIZE=$(stat -c %s "$OUT")
+            SHA=$(sha256sum "$OUT" | cut -d' ' -f1)
+            printf '{"sign":"%s","size":%s,"sha256":"%s","commit":"%s","built":"%s"}\n' "$SIGN" "$SIZE" "$SHA" "$GITHUB_SHA" "$(date -u +%FT%TZ)" > apps/sarraf/build-$SIGN.json
+            if [ "$SIGN" = "release" ]; then
+              python3 - "$SIZE" "$SHA" <<'PY'
+          import json, sys, datetime
+          size, sha = int(sys.argv[1]), sys.argv[2]
+          j = json.load(open("apps.json"))
+          for a in j["apps"]:
+              if a["id"] == "sarraf":
+                  a["file"] = "apps/sarraf/sarraf.apk"
+                  a["size"] = f"{size/1048576:.1f} MB"
+                  a["sha256"] = sha
+                  a["android"] = "7.0+"
+          json.dump(j, open("apps.json", "w"), ensure_ascii=False, indent=2)
+          PY
+              git add apps.json
+            fi
+            git add apps/sarraf
+            git commit -q -m "Sarraf APK build ($SIGN) [skip ci]" || exit 0
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+
+      - name: Save build log on failure
+        if: failure()
+        run: |
+          cp build.log /tmp/sarraf-build.log 2>/dev/null || echo "no build log" > /tmp/sarraf-build.log
+          git config user.name "sarraf-build-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin ci-logs || true
+          if git rev-parse --verify origin/ci-logs >/dev/null 2>&1; then
+            git checkout -q -B ci-logs origin/ci-logs
+          else
+            git checkout -q --orphan ci-logs && git rm -rq --cached . && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          fi
+          tail -c 60000 /tmp/sarraf-build.log > sarraf-build.log
+          echo "$GITHUB_SHA $(date -u +%FT%TZ)" > sarraf-build.info
+          git add sarraf-build.log sarraf-build.info
+          git commit -q -m "Sarraf build log [skip ci]"
+          git push origin HEAD:ci-logs
