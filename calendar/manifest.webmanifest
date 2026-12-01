@@ -1,0 +1,19 @@
+{
+  "name": "Alfaris Calendar",
+  "short_name": "Calendar",
+  "description": "Any-year calendar with Hijri and Bangla dates, holidays, notes and date tools — by Alfaris Labs.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b3f30",
+  "theme_color": "#0b3f30",
+  "lang": "bn",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

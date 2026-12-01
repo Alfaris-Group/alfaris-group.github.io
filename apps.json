@@ -131,6 +131,51 @@
       "size": "2.0 MB",
       "sha256": "a640106d9646ff5424ee5e7bd735ee311e63c77a41dbf3a0999a4ca9f4eb754d",
       "android": "7.0+"
+    },
+    {
+      "id": "calendar",
+      "status": "live",
+      "type": "web",
+      "icon": "icons/calendar.png",
+      "url": "calendar/",
+      "name": {
+        "bn": "Alfaris ক্যালেন্ডার",
+        "fr": "Alfaris Calendrier",
+        "en": "Alfaris Calendar"
+      },
+      "tagline": {
+        "bn": "১ থেকে ৯৯৯৯ সালের যেকোনো বছরের ক্যালেন্ডার। হিজরি ও বাংলা তারিখ, ঈদ-রমজানসহ ইসলামি দিন, আইভরি কোস্ট ও বাংলাদেশের ছুটি, নোট ও জন্মদিন, বয়স ও দিনের হিসাব — নেট ছাড়াও চলে।",
+        "fr": "Calendrier de n'importe quelle année de 1 à 9999. Dates hégiriennes et bengalies, fêtes islamiques (Ramadan, Tabaski…), jours fériés de Côte d'Ivoire et du Bangladesh, notes et anniversaires, calcul d'âge et de jours — fonctionne hors ligne.",
+        "en": "A calendar for any year from 1 to 9999. Hijri and Bangla dates, Islamic days (Ramadan, Eid…), Côte d'Ivoire and Bangladesh holidays, notes and birthdays, age and date calculators — works offline."
+      },
+      "version": "2.0.0",
+      "date": "2026-12-01",
+      "changes": {
+        "bn": [
+          "প্রথম প্রকাশ",
+          "স্মার্ট সার্চ: 'আগামী শুক্রবার', '১০০ দিন পরে', 'ঈদুল আযহা' লিখলেই সেই দিনে যায়",
+          "হিজরি ও বাংলা তারিখ, ছুটি ও নিজের নোট",
+          "বয়স, দুই তারিখের ব্যবধান ও দিন যোগ-বিয়োগের হিসাব"
+        ],
+        "fr": [
+          "Première version",
+          "Recherche intelligente : « vendredi prochain », « dans 100 jours », « Tabaski »",
+          "Dates hégiriennes et bengalies, fêtes et notes personnelles",
+          "Calcul d'âge, écart entre deux dates, ajout de jours"
+        ],
+        "en": [
+          "First release",
+          "Smart search: 'next friday', '100 days later', 'Eid al-Adha'",
+          "Hijri and Bangla dates, holidays and personal notes",
+          "Age, days between dates and add/subtract days"
+        ]
+      },
+      "screens": [
+        "shots/calendar-1.jpg",
+        "shots/calendar-2.jpg",
+        "shots/calendar-3.jpg",
+        "shots/calendar-4.jpg"
+      ]
     }
   ]
 }
