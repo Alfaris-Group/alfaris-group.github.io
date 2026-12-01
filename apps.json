@@ -175,7 +175,11 @@
         "shots/calendar-2.jpg",
         "shots/calendar-3.jpg",
         "shots/calendar-4.jpg"
-      ]
+      ],
+      "file": "apps/calendar/calendar.apk",
+      "size": "0.4 MB",
+      "sha256": "b446ef6440778aea75ae8052df2afc61773207f04c0533f67fa94de4cf698867",
+      "android": "7.0+"
     }
   ]
 }
