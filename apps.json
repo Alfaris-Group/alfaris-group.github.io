@@ -144,30 +144,30 @@
         "en": "Alfaris Calendar"
       },
       "tagline": {
-        "bn": "১ থেকে ৯৯৯৯ সালের যেকোনো বছরের ক্যালেন্ডার। হিজরি ও বাংলা তারিখ, ঈদ-রমজানসহ ইসলামি দিন, আইভরি কোস্ট ও বাংলাদেশের ছুটি, নোট ও জন্মদিন, বয়স ও দিনের হিসাব — নেট ছাড়াও চলে।",
-        "fr": "Calendrier de n'importe quelle année de 1 à 9999. Dates hégiriennes et bengalies, fêtes islamiques (Ramadan, Tabaski…), jours fériés de Côte d'Ivoire et du Bangladesh, notes et anniversaires, calcul d'âge et de jours — fonctionne hors ligne.",
-        "en": "A calendar for any year from 1 to 9999. Hijri and Bangla dates, Islamic days (Ramadan, Eid…), Côte d'Ivoire and Bangladesh holidays, notes and birthdays, age and date calculators — works offline."
+        "bn": "১ থেকে ৯৯৯৯ সালের যেকোনো বছরের ক্যালেন্ডার। হিজরি ও বাংলা তারিখ, ২০টি দেশের সরকারি ছুটি (বাংলাদেশ, আইভরি কোস্ট, এশিয়া, ইউরোপ, আমেরিকা, অস্ট্রেলিয়া), ঈদ-রমজানসহ ইসলামি দিন, নোট ও জন্মদিন, বয়স ও দিনের হিসাব — নেট ছাড়াও চলে।",
+        "fr": "Calendrier de n'importe quelle année de 1 à 9999. Dates hégiriennes et bengalies, jours fériés de 20 pays (Bangladesh, Côte d'Ivoire, Asie, Europe, Amérique, Océanie), fêtes islamiques, notes et anniversaires, calcul d'âge et de jours — fonctionne hors ligne.",
+        "en": "A calendar for any year from 1 to 9999. Hijri and Bangla dates, public holidays for 20 countries (Bangladesh, Côte d'Ivoire, Asia, Europe, Americas, Oceania), Islamic days, notes and birthdays, age and date calculators — works offline."
       },
-      "version": "2.0.0",
-      "date": "2026-12-01",
+      "version": "2.1.0",
+      "date": "2026-12-03",
       "changes": {
         "bn": [
-          "প্রথম প্রকাশ",
-          "স্মার্ট সার্চ: 'আগামী শুক্রবার', '১০০ দিন পরে', 'ঈদুল আযহা' লিখলেই সেই দিনে যায়",
-          "হিজরি ও বাংলা তারিখ, ছুটি ও নিজের নোট",
-          "বয়স, দুই তারিখের ব্যবধান ও দিন যোগ-বিয়োগের হিসাব"
+          "২০টি দেশের সরকারি ছুটি — যে দেশ বাছবেন, তার ছুটি ক্যালেন্ডারে আসবে",
+          "একসাথে একাধিক দেশ বাছা যায়, প্রতিটি ছুটির পাশে দেশের কোড",
+          "হিজরি তারিখ ±২ দিন সমন্বয় (চাঁদ দেখা অনুযায়ী)",
+          "বাংলাদেশে জুলাই গণঅভ্যুত্থান দিবস ও জুমাতুল বিদা যোগ"
         ],
         "fr": [
-          "Première version",
-          "Recherche intelligente : « vendredi prochain », « dans 100 jours », « Tabaski »",
-          "Dates hégiriennes et bengalies, fêtes et notes personnelles",
-          "Calcul d'âge, écart entre deux dates, ajout de jours"
+          "Jours fériés de 20 pays : ceux des pays choisis apparaissent dans le calendrier",
+          "Plusieurs pays à la fois, avec le code du pays à côté de chaque fête",
+          "Ajustement de la date hégirienne ±2 jours (observation de la lune)",
+          "Ajout de la Journée du soulèvement de juillet et de Jumatul Bida (Bangladesh)"
         ],
         "en": [
-          "First release",
-          "Smart search: 'next friday', '100 days later', 'Eid al-Adha'",
-          "Hijri and Bangla dates, holidays and personal notes",
-          "Age, days between dates and add/subtract days"
+          "Public holidays for 20 countries — pick countries and their holidays appear in the calendar",
+          "Several countries at once, with a country code next to each holiday",
+          "Hijri date adjustment ±2 days (moon sighting)",
+          "Added July Uprising Day and Jumatul Bida for Bangladesh"
         ]
       },
       "screens": [

@@ -74,7 +74,10 @@ td{text-align:center;padding:1px}
 .d.hol{background:light-dark(#fff4e5,#2c2414)}
 .d.today{background:var(--g);color:#fff!important}.d.sel{box-shadow:inset 0 0 0 2px var(--acc)}
 .dots{position:absolute;bottom:3px;display:flex;gap:2px}.dots i{width:5px;height:5px;border-radius:50%}
-.k-isl{background:var(--isl)}.k-ci{background:var(--ci)}.k-bd{background:var(--bd)}.k-note{background:var(--note)}
+.k-isl{background:var(--isl)}.k-hol{background:var(--ci)}.cc{display:inline-block;font:700 11px 'Inter Tight',sans-serif;background:var(--g2);color:var(--gl);border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+.ctys{display:flex;flex-direction:column;gap:12px}.ctys h3{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:600}.ctys .row{gap:6px}
+.cty{min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 14px;font-size:15px}.cty.on{background:var(--g);border-color:var(--g);color:#fff;font-weight:600}.cty.on::before{content:'✓ '}
+.hl{margin-top:8px;font-size:14px;color:var(--mute)}.hl button{border:0;background:none;color:var(--gl);font-weight:700;text-decoration:underline;padding:4px}.k-ci{background:var(--ci)}.k-bd{background:var(--bd)}.k-note{background:var(--note)}
 .big .m{padding:14px}.big .d{height:clamp(56px,11vw,86px);border-radius:14px;font-size:21px;font-weight:600;justify-content:flex-start;padding-top:7px;line-height:1.15}
 .big .h{font-size:11px;font-weight:400;color:var(--mute);line-height:1.2}
 .big .lab{font-size:10px;font-weight:600;line-height:1.1;max-width:96%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ci)}
@@ -137,7 +140,9 @@ td{text-align:center;padding:1px}
     <section class="card" id="dayCard"></section>
   </section>
   <section id="p-ev" hidden>
+    <section class="card" id="ctyCard" style="margin-top:0;margin-bottom:14px"><h2 id="ctyT"></h2><p class="hl" id="ctyH" style="margin:-4px 0 12px"></p><div class="ctys" id="ctys"></div></section>
     <div class="tog" id="sets"></div>
+    <div class="hl" style="margin:0 0 14px"><label><span id="hadjL"></span> <select id="hadj" aria-label="hijri adjust"></select></label> <span id="hadjH"></span></div>
     <div class="cols">
       <section class="card"><h2 id="upT"></h2><div id="upList"></div></section>
       <section class="card"><h2 id="yhT"></h2><div id="yhList"></div></section>
@@ -157,36 +162,33 @@ bn:{m:["জানুয়ারি","ফেব্রুয়ারি","মা
  bm:["বৈশাখ","জ্যৈষ্ঠ","আষাঢ়","শ্রাবণ","ভাদ্র","আশ্বিন","কার্তিক","অগ্রহায়ণ","পৌষ","মাঘ","ফাল্গুন","চৈত্র"],year:"বছর",month:"মাস",today:"আজ",wk:"সপ্তা",leap:"লিপ ইয়ার",start:"শুরু: ",doy:"বছরের দিন",week:"সপ্তাহ নম্বর",hijri:"হিজরি",bangla:"বাংলা",from:"আজ থেকে",days:"দিন",ago:"দিন আগে",later:"দিন পরে",isToday:"আজকের দিন",left:"বছরের বাকি",done:"বছরের {p}% শেষ",next:"{n} — আর {d} দিন",nextToday:"আজ {n}",
  tCal:"ক্যালেন্ডার",tEv:"ইভেন্ট ও ছুটি",tTools:"হিসাব",ph:"তারিখ, ছুটি বা '১০০ দিন পরে' লিখুন…",ex:["আগামী শুক্রবার","১০০ দিন পরে","ঈদুল আযহা","২১/০২/২০৩০","২০৫০"],nf:"বুঝতে পারিনি — যেমন: '১৫ মার্চ ২০২৭', '৩ সপ্তাহ পরে', 'রমজান'",
  addPh:"এই দিনে নোট / জন্মদিন / কাজ লিখুন",add:"যোগ",yearly:"প্রতি বছর",copy:"কপি",copied:"কপি হয়েছে",up:"সামনের ৯০ দিন",yh:"{y} সালের ছুটি ও বিশেষ দিন",none:"কিছু নেই",
- sIsl:"ইসলামি দিন",sCi:"আইভরি কোস্টের ছুটি",sBd:"বাংলাদেশের দিবস",sNote:"আমার নোট",
+ sIsl:"ইসলামি দিন",sHol:"সরকারি ছুটি",hadj:"হিজরি তারিখ সমন্বয়:",hadjH:"আপনার দেশে চাঁদ দেখা অনুযায়ী ঈদ এক দিন পরে হলে +১ দিন দিন।",showing:"ছুটি দেখাচ্ছে",noneC:"কোনো দেশ বাছা হয়নি",change:"দেশ বদলান",ctry:"কোন দেশের ছুটি দেখাবে?",ctryHint:"এক বা একাধিক দেশ বাছুন — সেই দেশগুলোর সরকারি ছুটি ক্যালেন্ডারে চলে আসবে।",sNote:"আমার নোট",
  c1:"দুই তারিখের মাঝে",c1a:"শুরু",c1b:"শেষ",c2:"বয়স হিসাব",c2a:"জন্ম তারিখ",c3:"তারিখ যোগ / বিয়োগ",c3a:"তারিখ",c3b:"দিন (− দিলে আগে)",
  ymd:"{y} বছর {m} মাস {d} দিন",tot:"মোট {d} দিন · {w} সপ্তাহ {r} দিন · কর্মদিবস (সোম–শুক্র) {k}",age:"জন্ম {wd} · মোট {d} দিন · পরের জন্মদিন আর {n} দিন",
- note:"১ থেকে ৯৯৯৯ সাল পর্যন্ত যেকোনো বছর। হিজরি তারিখ ও ইসলামি দিন আনুমানিক (উম্মুল কুরা) — চাঁদ দেখার উপর ১ দিন এদিক-ওদিক হতে পারে। বাংলা তারিখ বাংলাদেশের সংশোধিত পঞ্জিকা অনুযায়ী।"},
+ note:"১ থেকে ৯৯৯৯ সাল পর্যন্ত যেকোনো বছর। হিজরি তারিখ ও ইসলামি দিন আনুমানিক (উম্মুল কুরা) — চাঁদ দেখার উপর ১ দিন এদিক-ওদিক হতে পারে। বাংলা তারিখ বাংলাদেশের সংশোধিত পঞ্জিকা অনুযায়ী। সরকারি ছুটি প্রতিটি দেশের স্থায়ী নিয়মে হিসাব করা — সরকার আলাদা ঘোষণা দিলে বা বছরভেদে বদলালে স্থানীয় ঘোষণা মিলিয়ে নিন। পূজা, দীপাবলির মতো চাঁদ-নির্ভর হিন্দু/বৌদ্ধ ছুটি এখনো নেই।"},
 fr:{m:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"],d:["dim","lun","mar","mer","jeu","ven","sam"],D:["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],
  bm:["Boishakh","Jyoishtho","Asharh","Srabon","Bhadro","Ashwin","Kartik","Ogrohayon","Poush","Magh","Falgun","Choitro"],year:"Année",month:"Mois",today:"Aujourd'hui",wk:"Sem",leap:"Bissextile",start:"Début : ",doy:"Jour de l'année",week:"N° de semaine",hijri:"Hégire",bangla:"Bengali",from:"Depuis aujourd'hui",days:"jours",ago:"jours avant",later:"jours après",isToday:"Aujourd'hui",left:"Reste de l'année",done:"{p} % de l'année écoulée",next:"{n} — dans {d} jours",nextToday:"Aujourd'hui : {n}",
  tCal:"Calendrier",tEv:"Fêtes",tTools:"Calculs",ph:"Date, fête ou « dans 100 jours »…",ex:["vendredi prochain","dans 100 jours","Tabaski","21/02/2030","2050"],nf:"Pas compris — ex. « 15 mars 2027 », « dans 3 semaines », « ramadan »",
  addPh:"Note, anniversaire ou tâche pour ce jour",add:"Ajouter",yearly:"Chaque année",copy:"Copier",copied:"Copié",up:"Les 90 prochains jours",yh:"Fêtes et jours spéciaux {y}",none:"Rien",
- sIsl:"Jours islamiques",sCi:"Fériés Côte d'Ivoire",sBd:"Journées Bangladesh",sNote:"Mes notes",
+ sIsl:"Jours islamiques",sHol:"Jours fériés",hadj:"Ajustement hégirien :",hadjH:"Si l'Aïd tombe un jour plus tard chez vous (observation de la lune), choisissez +1 jour.",showing:"Fériés affichés",noneC:"aucun pays choisi",change:"Changer de pays",ctry:"Jours fériés de quels pays ?",ctryHint:"Choisissez un ou plusieurs pays : leurs jours fériés apparaissent dans le calendrier.",sNote:"Mes notes",
  c1:"Entre deux dates",c1a:"Début",c1b:"Fin",c2:"Calcul de l'âge",c2a:"Date de naissance",c3:"Ajouter / retirer des jours",c3a:"Date",c3b:"Jours (− pour avant)",
  ymd:"{y} ans {m} mois {d} jours",tot:"{d} jours au total · {w} semaines {r} jours · jours ouvrés (lun–ven) {k}",age:"Né un {wd} · {d} jours · prochain anniversaire dans {n} jours",
- note:"Toute année de 1 à 9999. Dates hégiriennes et fêtes islamiques approximatives (Umm al-Qura), ±1 jour selon la lune. Date bengalie selon le calendrier révisé du Bangladesh."},
+ note:"Toute année de 1 à 9999. Dates hégiriennes et fêtes islamiques approximatives (Umm al-Qura), ±1 jour selon la lune. Date bengalie selon le calendrier révisé du Bangladesh. Les jours fériés suivent les règles fixes de chaque pays : vérifiez les annonces officielles locales. Les fêtes hindoues et bouddhistes lunaires ne sont pas encore incluses."},
 en:{m:["January","February","March","April","May","June","July","August","September","October","November","December"],d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],D:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
  bm:["Boishakh","Jyoishtho","Asharh","Srabon","Bhadro","Ashwin","Kartik","Ogrohayon","Poush","Magh","Falgun","Choitro"],year:"Year",month:"Month",today:"Today",wk:"Wk",leap:"Leap year",start:"Starts: ",doy:"Day of year",week:"Week number",hijri:"Hijri",bangla:"Bangla",from:"From today",days:"days",ago:"days ago",later:"days from now",isToday:"Today",left:"Left in year",done:"{p}% of the year done",next:"{n} — in {d} days",nextToday:"Today: {n}",
  tCal:"Calendar",tEv:"Events",tTools:"Tools",ph:"Type a date, holiday or '100 days later'…",ex:["next friday","100 days later","Eid al-Adha","21/02/2030","2050"],nf:"Didn't get that — try '15 march 2027', 'in 3 weeks', 'ramadan'",
  addPh:"Note, birthday or task for this day",add:"Add",yearly:"Every year",copy:"Copy",copied:"Copied",up:"Next 90 days",yh:"{y} holidays & special days",none:"Nothing",
- sIsl:"Islamic days",sCi:"Côte d'Ivoire holidays",sBd:"Bangladesh days",sNote:"My notes",
+ sIsl:"Islamic days",sHol:"Public holidays",hadj:"Hijri adjustment:",hadjH:"If Eid falls a day later where you live (moon sighting), choose +1 day.",showing:"Showing holidays for",noneC:"no country selected",change:"Change countries",ctry:"Show holidays for which countries?",ctryHint:"Pick one or more countries — their public holidays appear in the calendar.",sNote:"My notes",
  c1:"Between two dates",c1a:"Start",c1b:"End",c2:"Age calculator",c2a:"Date of birth",c3:"Add / subtract days",c3a:"Date",c3b:"Days (− for before)",
  ymd:"{y} years {m} months {d} days",tot:"{d} days total · {w} weeks {r} days · workdays (Mon–Fri) {k}",age:"Born on a {wd} · {d} days · next birthday in {n} days",
- note:"Any year from 1 to 9999. Hijri dates and Islamic days are approximate (Umm al-Qura), may differ by a day with moon sighting. Bangla date follows Bangladesh's revised calendar."}};
+ note:"Any year from 1 to 9999. Hijri dates and Islamic days are approximate (Umm al-Qura), may differ by a day with moon sighting. Bangla date follows Bangladesh's revised calendar. Public holidays follow each country's standing rules — check local announcements for one-off changes. Lunar Hindu/Buddhist holidays are not included yet."}};
 const N=(bn,fr,en)=>({bn,fr,en});
 const ISL=[[1,1,N("ইসলামি নববর্ষ","Nouvel An islamique","Islamic New Year")],[1,10,N("আশুরা","Achoura","Ashura")],[3,12,N("ঈদে মিলাদুন্নবী","Maouloud","Mawlid an-Nabi")],[7,27,N("শবে মেরাজ","Isra et Miraj","Isra and Mi'raj")],[8,15,N("শবে বরাত","Nuit de la Bara'a","Shab-e-Barat")],[9,1,N("রমজান শুরু","Début du Ramadan","Ramadan begins")],[9,27,N("শবে কদর","Nuit du Destin","Laylat al-Qadr")],[10,1,N("ঈদুল ফিতর","Aïd el-Fitr (Ramadan)","Eid al-Fitr")],[12,9,N("আরাফাতের দিন","Jour d'Arafat","Day of Arafah")],[12,10,N("ঈদুল আযহা","Tabaski (Aïd el-Kébir)","Eid al-Adha")]];
-const CI=[[0,1,N("ইংরেজি নববর্ষ","Jour de l'An","New Year's Day")],[4,1,N("মে দিবস","Fête du Travail","Labour Day")],[7,7,N("আইভরি কোস্টের স্বাধীনতা দিবস","Fête de l'Indépendance","Independence Day (CI)")],[7,15,N("আসম্পশন দিবস","Assomption","Assumption")],[10,1,N("সর্বসাধু দিবস","Toussaint","All Saints' Day")],[10,15,N("জাতীয় শান্তি দিবস","Journée nationale de la Paix","National Peace Day")],[11,25,N("বড়দিন","Noël","Christmas")]];
-const CIE=[[1,N("ইস্টার সোমবার","Lundi de Pâques","Easter Monday")],[39,N("যিশুর স্বর্গারোহণ","Ascension","Ascension Day")],[50,N("পেন্টেকস্ট সোমবার","Lundi de Pentecôte","Whit Monday")]];
-const BD=[[1,21,N("শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস","Journée de la langue maternelle","Language Martyrs' Day")],[2,26,N("বাংলাদেশের স্বাধীনতা দিবস","Indépendance du Bangladesh","Bangladesh Independence Day")],[3,14,N("পহেলা বৈশাখ","Nouvel An bengali","Pohela Boishakh")],[11,16,N("বিজয় দিবস","Jour de la Victoire (BD)","Victory Day (BD)")]];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem('alc_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('alc_'+k,JSON.stringify(v))}catch(e){}}};
 const DAY=864e5,now=new Date(),TD={y:now.getFullYear(),m:now.getMonth(),d:now.getDate()};
-let S={lang:store.get('lang','bn'),view:store.get('view','month'),ws:store.get('ws',0),tab:'cal',sets:store.get('sets',{isl:1,ci:1,bd:1,note:1}),y:TD.y,m:TD.m,sel:{...TD}};
+let S={lang:store.get('lang','bn'),view:store.get('view','month'),ws:store.get('ws',0),tab:'cal',sets:Object.assign({isl:1,note:1},store.get('sets',{})),cc:store.get('cc',['BD','CI']),y:TD.y,m:TD.m,sel:{...TD}};
 let notes=store.get('notes',{});
 const D=(y,m,d)=>{const t=new Date(Date.UTC(2000,0,1));t.setUTCFullYear(y,m,d);return t};
 const P=t=>({y:t.getUTCFullYear(),m:t.getUTCMonth(),d:t.getUTCDate()});
@@ -208,8 +210,9 @@ let hn=null,hf=null;
 for(const c of['islamic-umalqura','islamic-civil','islamic']){try{const f=new Intl.DateTimeFormat('en-u-ca-'+c+'-nu-latn',{timeZone:'UTC',day:'numeric',month:'numeric',year:'numeric'});f.formatToParts(D(2024,0,1));hn={f,c};break}catch(e){}}
 function mkHF(){hf=null;if(!hn)return;try{hf=new Intl.DateTimeFormat(S.lang+'-u-ca-'+hn.c+'-nu-'+(S.lang==='bn'?'beng':'latn'),{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'})}catch(e){}}
 const hc={};
-function hijN(y,m,d){const k=iso(y,m,d);if(k in hc)return hc[k];let r=null;if(hn&&y>=623){try{const p=hn.f.formatToParts(D(y,m,d)),g=t=>+(p.find(x=>x.type===t)||{}).value;r={y:g('year'),m:g('month'),d:g('day')};if(!r.d)r=null}catch(e){}}return hc[k]=r}
-function hijS(y,m,d){if(!hf||!hijN(y,m,d))return'';try{return hf.format(D(y,m,d)).replace(/\s*(যুগ|AH|AP|ap\. J\.-C\.|de l[’']Hégire|H)\.?$/,'')+(S.lang==='bn'?' হিজরি':' AH')}catch(e){return''}}
+let hadj=+store.get('hadj',0)||0;
+function hijN(y,m,d){const k=iso(y,m,d);if(k in hc)return hc[k];let r=null;if(hn&&y>=623){try{const p=hn.f.formatToParts(D(y,m,d-hadj)),g=t=>+(p.find(x=>x.type===t)||{}).value;r={y:g('year'),m:g('month'),d:g('day')};if(!r.d)r=null}catch(e){}}return hc[k]=r}
+function hijS(y,m,d){if(!hf||!hijN(y,m,d))return'';try{return hf.format(D(y,m,d-hadj)).replace(/\s*(যুগ|AH|AP|ap\. J\.-C\.|de l[’']Hégire|H)\.?$/,'')+(S.lang==='bn'?' হিজরি':' AH')}catch(e){return''}}
 /* Bangla (Bangladesh revised) */
 function bangla(y,m,d){if(y<600)return'';const st=dayN(y,3,14),n=dayN(y,m,d);let by=y-593,s=st;if(n<st){by--;s=dayN(y-1,3,14)}
   let off=n-s;const len=[31,31,31,31,31,31,30,30,30,30,isLeap(by+594)?30:29,30];let i=0;while(off>=len[i]){off-=len[i];i++}
@@ -217,16 +220,57 @@ function bangla(y,m,d){if(y<600)return'';const st=dayN(y,3,14),n=dayN(y,m,d);let
 /* Events */
 function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return D(y,mo-1,da)}
 const evc={};
-function yearEv(y){if(evc[y])return evc[y];const E={},put=(t,k,n)=>{const p=P(t),key=iso(p.y,p.m,p.d);(E[key]=E[key]||[]).push({k,n})};
-  CI.forEach(([m,d,n])=>put(D(y,m,d),'ci',n));
-  if(y>=1583){const e=easter(y);CIE.forEach(([o,n])=>{const t=new Date(e);t.setUTCDate(t.getUTCDate()+o);put(t,'ci',n)})}
-  if(y>=1972)BD.forEach(([m,d,n])=>put(D(y,m,d),'bd',n));
-  if(hn&&y>=623){const len=isLeap(y)?366:365;for(let i=0;i<len;i++){const t=D(y,0,1+i),p=P(t),h=hijN(p.y,p.m,p.d);if(!h)continue;for(const[hm,hd,n]of ISL)if(h.m===hm&&h.d===hd)put(t,'isl',n)}}
-  return evc[y]=E}
-function evOn(y,m,d){const k=iso(y,m,d),out=(yearEv(y)[k]||[]).filter(e=>S.sets[e.k]);
+/* Public holidays by country. Rules: f=fixed [m,d], e=Easter offset, h=Hijri [m,d,(days)], n=nth weekday [m,wd,n(-1 last)], b=weekday on/before [m,d,wd], c=Chinese lunar [m,d,(days)], q=Japan equinox ('v'|'a'), qm=Qingming, jb=last Friday of Ramadan. Optional since/until years. */
+const H={NY:"ইংরেজি নববর্ষ|Jour de l'An|New Year's Day",LAB:"মে দিবস|Fête du Travail|Labour Day",XM:"বড়দিন|Noël|Christmas Day",BOX:"বক্সিং ডে|Lendemain de Noël|Boxing Day",GF:"গুড ফ্রাইডে|Vendredi saint|Good Friday",EM:"ইস্টার সোমবার|Lundi de Pâques|Easter Monday",ASC:"যিশুর স্বর্গারোহণ|Ascension|Ascension Day",WM:"পেন্টেকস্ট সোমবার|Lundi de Pentecôte|Whit Monday",ASM:"আসম্পশন দিবস|Assomption|Assumption Day",ALS:"সর্বসাধু দিবস|Toussaint|All Saints' Day",EPI:"এপিফেনি|Épiphanie|Epiphany",IMM:"ইম্যাকুলেট কনসেপশন|Immaculée Conception|Immaculate Conception",
+ EF:"ঈদুল ফিতর|Aïd el-Fitr|Eid al-Fitr",EA:"ঈদুল আযহা|Aïd el-Kébir (Tabaski)|Eid al-Adha",AR:"আরাফাতের দিন|Jour d'Arafat|Day of Arafah",HNY:"ইসলামি নববর্ষ|Nouvel An islamique|Islamic New Year",ML:"ঈদে মিলাদুন্নবী|Maouloud|Prophet's Birthday",ASH:"আশুরা|Achoura|Ashura",MIR:"শবে মেরাজ|Isra et Miraj|Isra and Mi'raj",CNY:"চীনা নববর্ষ|Nouvel An chinois|Chinese New Year",ANZ:"আনজাক দিবস|Anzac Day|Anzac Day",KB:"রাজার জন্মদিন|Anniversaire du Roi|King's Birthday",ESAT:"ইস্টার শনিবার|Samedi saint|Easter Saturday"};
+const C=[
+{c:"BD",r:1,n:"বাংলাদেশ|Bangladesh|Bangladesh",h:[["f",2,21,"শহীদ দিবস ও আন্তর্জাতিক মাতৃভাষা দিবস|Journée des martyrs de la langue|Language Martyrs' Day"],["f",3,26,"স্বাধীনতা ও জাতীয় দিবস|Fête de l'Indépendance|Independence Day"],["f",4,14,"পহেলা বৈশাখ|Nouvel An bengali|Pohela Boishakh"],["f",5,1,"H:LAB"],["f",8,5,"জুলাই গণঅভ্যুত্থান দিবস|Journée du soulèvement de juillet|July Uprising Day",2025],["f",12,16,"বিজয় দিবস|Jour de la Victoire|Victory Day"],["f",12,25,"H:XM"],["h",8,15,"শবে বরাত|Nuit de la Bara'a|Shab-e-Barat"],["h",9,27,"শবে কদর|Nuit du Destin|Shab-e-Qadr"],["jb","জুমাতুল বিদা|Jumu'atul-Wida|Jumatul Bida"],["h",10,1,"H:EF",3],["h",12,10,"H:EA",3],["h",1,10,"H:ASH"],["h",3,12,"H:ML"]]},
+{c:"CI",r:0,n:"আইভরি কোস্ট|Côte d'Ivoire|Côte d'Ivoire",h:[["f",1,1,"H:NY"],["e",1,"H:EM"],["f",5,1,"H:LAB"],["e",39,"H:ASC"],["e",50,"H:WM"],["f",8,7,"স্বাধীনতা দিবস|Fête de l'Indépendance|Independence Day"],["f",8,15,"H:ASM"],["f",11,1,"H:ALS"],["f",11,15,"জাতীয় শান্তি দিবস|Journée nationale de la Paix|National Peace Day"],["f",12,25,"H:XM"],["h",9,27,"শবে কদরের পরদিন|Lendemain de la Nuit du Destin|Day after Laylat al-Qadr"],["h",10,1,"H:EF"],["h",12,10,"H:EA"],["h",3,12,"H:ML"]]},
+{c:"IN",r:1,n:"ভারত|Inde|India",h:[["f",1,26,"প্রজাতন্ত্র দিবস|Fête de la République|Republic Day",1950],["e",-2,"H:GF"],["f",8,15,"স্বাধীনতা দিবস|Fête de l'Indépendance|Independence Day",1947],["f",10,2,"গান্ধী জয়ন্তী|Gandhi Jayanti|Gandhi Jayanti"],["f",12,25,"H:XM"],["h",10,1,"H:EF"],["h",12,10,"H:EA"],["h",1,10,"মহররম|Mouharram|Muharram"],["h",3,12,"H:ML"]]},
+{c:"PK",r:1,n:"পাকিস্তান|Pakistan|Pakistan",h:[["f",2,5,"কাশ্মীর সংহতি দিবস|Journée de solidarité avec le Cachemire|Kashmir Solidarity Day"],["f",3,23,"পাকিস্তান দিবস|Journée du Pakistan|Pakistan Day"],["f",5,1,"H:LAB"],["f",5,28,"ইয়ৌমে তাকবীর|Youm-e-Takbeer|Youm-e-Takbeer",1999],["f",8,14,"স্বাধীনতা দিবস|Fête de l'Indépendance|Independence Day",1947],["f",11,9,"ইকবাল দিবস|Journée d'Iqbal|Iqbal Day"],["f",12,25,"কায়েদে আজম দিবস|Journée du Quaid-e-Azam|Quaid-e-Azam Day"],["h",10,1,"H:EF",3],["h",12,10,"H:EA",3],["h",1,9,"H:ASH",2],["h",3,12,"H:ML"]]},
+{c:"SA",r:1,n:"সৌদি আরব|Arabie saoudite|Saudi Arabia",h:[["f",2,22,"প্রতিষ্ঠা দিবস|Jour de la Fondation|Founding Day",2022],["f",9,23,"জাতীয় দিবস|Fête nationale|National Day"],["h",10,1,"H:EF",4],["h",12,9,"H:AR"],["h",12,10,"H:EA",3]]},
+{c:"AE",r:1,n:"সংযুক্ত আরব আমিরাত|Émirats arabes unis|United Arab Emirates",h:[["f",1,1,"H:NY"],["h",10,1,"H:EF",3],["h",12,9,"H:AR"],["h",12,10,"H:EA",3],["h",1,1,"H:HNY"],["h",3,12,"H:ML"],["f",12,1,"স্মরণ দিবস|Jour du Souvenir|Commemoration Day",2015],["f",12,2,"জাতীয় দিবস|Fête nationale|National Day",1971],["f",12,3,"জাতীয় দিবস|Fête nationale|National Day",1971]]},
+{c:"MY",r:1,n:"মালয়েশিয়া|Malaisie|Malaysia",h:[["c",1,1,"H:CNY",2],["f",5,1,"H:LAB"],["n",6,1,1,"রাজার জন্মদিন|Anniversaire du Roi|Agong's Birthday"],["f",8,31,"জাতীয় দিবস|Fête nationale|National Day",1957],["f",9,16,"মালয়েশিয়া দিবস|Journée de la Malaisie|Malaysia Day",1963],["f",12,25,"H:XM"],["h",10,1,"H:EF",2],["h",12,10,"H:EA"],["h",1,1,"H:HNY"],["h",3,12,"H:ML"]]},
+{c:"ID",r:1,n:"ইন্দোনেশিয়া|Indonésie|Indonesia",h:[["f",1,1,"H:NY"],["c",1,1,"H:CNY"],["h",7,27,"H:MIR"],["e",-2,"H:GF"],["f",5,1,"H:LAB"],["e",39,"H:ASC"],["f",6,1,"পঞ্চশীলা দিবস|Jour de Pancasila|Pancasila Day"],["f",8,17,"স্বাধীনতা দিবস|Fête de l'Indépendance|Independence Day",1945],["f",12,25,"H:XM"],["h",10,1,"H:EF",2],["h",12,10,"H:EA"],["h",1,1,"H:HNY"],["h",3,12,"H:ML"]]},
+{c:"TR",r:1,n:"তুরস্ক|Turquie|Türkiye",h:[["f",1,1,"H:NY"],["f",4,23,"জাতীয় সার্বভৌমত্ব ও শিশু দিবস|Souveraineté nationale et enfance|National Sovereignty and Children's Day"],["f",5,1,"H:LAB"],["f",5,19,"আতাতুর্ক স্মরণ, যুব ও ক্রীড়া দিবস|Commémoration d'Atatürk, jeunesse et sport|Atatürk, Youth and Sports Day"],["f",7,15,"গণতন্ত্র দিবস|Jour de la Démocratie|Democracy Day",2017],["f",8,30,"বিজয় দিবস|Jour de la Victoire|Victory Day"],["f",10,29,"প্রজাতন্ত্র দিবস|Fête de la République|Republic Day",1923],["h",10,1,"রমজানের ঈদ|Ramazan Bayramı|Ramadan Feast",3],["h",12,10,"কোরবানির ঈদ|Kurban Bayramı|Sacrifice Feast",4]]},
+{c:"CN",r:1,n:"চীন|Chine|China",h:[["f",1,1,"H:NY"],["c",1,1,"বসন্ত উৎসব|Fête du Printemps|Spring Festival",3],["qm","ছিংমিং উৎসব|Fête de Qingming|Qingming Festival"],["f",5,1,"H:LAB"],["c",5,5,"ড্রাগন বোট উৎসব|Fête des bateaux-dragons|Dragon Boat Festival"],["c",8,15,"মধ্য-শরৎ উৎসব|Fête de la mi-automne|Mid-Autumn Festival"],["f",10,1,"জাতীয় দিবস|Fête nationale|National Day",1949],["f",10,2,"জাতীয় দিবস|Fête nationale|National Day",1949],["f",10,3,"জাতীয় দিবস|Fête nationale|National Day",1949]]},
+{c:"JP",r:1,n:"জাপান|Japon|Japan",h:[["f",1,1,"H:NY"],["n",1,1,2,"প্রাপ্তবয়স্ক দিবস|Jour de la majorité|Coming of Age Day"],["f",2,11,"জাতীয় প্রতিষ্ঠা দিবস|Fondation de l'État|National Foundation Day"],["f",2,23,"সম্রাটের জন্মদিন|Anniversaire de l'Empereur|Emperor's Birthday",2020],["q","v","বসন্ত বিষুব|Équinoxe de printemps|Vernal Equinox Day"],["f",4,29,"শোওয়া দিবস|Jour de Shōwa|Shōwa Day"],["f",5,3,"সংবিধান দিবস|Jour de la Constitution|Constitution Day"],["f",5,4,"সবুজ দিবস|Jour de la Verdure|Greenery Day"],["f",5,5,"শিশু দিবস|Jour des Enfants|Children's Day"],["n",7,1,3,"সমুদ্র দিবস|Jour de la Mer|Marine Day"],["f",8,11,"পর্বত দিবস|Jour de la Montagne|Mountain Day",2016],["n",9,1,3,"প্রবীণ সম্মান দিবস|Jour du respect des aînés|Respect for the Aged Day"],["q","a","শরৎ বিষুব|Équinoxe d'automne|Autumnal Equinox Day"],["n",10,1,2,"ক্রীড়া দিবস|Jour du Sport|Sports Day"],["f",11,3,"সংস্কৃতি দিবস|Jour de la Culture|Culture Day"],["f",11,23,"শ্রম কৃতজ্ঞতা দিবস|Fête du Travail (Japon)|Labour Thanksgiving Day"]]},
+{c:"GB",r:2,n:"যুক্তরাজ্য|Royaume-Uni|United Kingdom",h:[["f",1,1,"H:NY"],["e",-2,"H:GF"],["e",1,"H:EM"],["n",5,1,1,"মে মাসের ব্যাংক ছুটি|Jour férié de début mai|Early May Bank Holiday"],["n",5,1,-1,"বসন্তকালীন ব্যাংক ছুটি|Jour férié de printemps|Spring Bank Holiday"],["n",8,1,-1,"গ্রীষ্মকালীন ব্যাংক ছুটি|Jour férié d'été|Summer Bank Holiday"],["f",12,25,"H:XM"],["f",12,26,"H:BOX"]]},
+{c:"FR",r:2,n:"ফ্রান্স|France|France",h:[["f",1,1,"H:NY"],["e",1,"H:EM"],["f",5,1,"H:LAB"],["f",5,8,"বিজয় দিবস ১৯৪৫|Victoire 1945|Victory in Europe Day"],["e",39,"H:ASC"],["e",50,"H:WM"],["f",7,14,"জাতীয় দিবস (বাস্তিল দিবস)|Fête nationale|Bastille Day"],["f",8,15,"H:ASM"],["f",11,1,"H:ALS"],["f",11,11,"যুদ্ধবিরতি দিবস|Armistice 1918|Armistice Day"],["f",12,25,"H:XM"]]},
+{c:"DE",r:2,n:"জার্মানি|Allemagne|Germany",h:[["f",1,1,"H:NY"],["e",-2,"H:GF"],["e",1,"H:EM"],["f",5,1,"H:LAB"],["e",39,"H:ASC"],["e",50,"H:WM"],["f",10,3,"জার্মান ঐক্য দিবস|Jour de l'Unité allemande|German Unity Day",1990],["f",12,25,"H:XM"],["f",12,26,"দ্বিতীয় বড়দিন|Deuxième jour de Noël|Second Day of Christmas"]]},
+{c:"IT",r:2,n:"ইতালি|Italie|Italy",h:[["f",1,1,"H:NY"],["f",1,6,"H:EPI"],["e",1,"H:EM"],["f",4,25,"মুক্তি দিবস|Fête de la Libération|Liberation Day"],["f",5,1,"H:LAB"],["f",6,2,"প্রজাতন্ত্র দিবস|Fête de la République|Republic Day"],["f",8,15,"H:ASM"],["f",11,1,"H:ALS"],["f",12,8,"H:IMM"],["f",12,25,"H:XM"],["f",12,26,"সেন্ট স্টিফেন দিবস|Saint-Étienne|St Stephen's Day"]]},
+{c:"ES",r:2,n:"স্পেন|Espagne|Spain",h:[["f",1,1,"H:NY"],["f",1,6,"H:EPI"],["e",-2,"H:GF"],["f",5,1,"H:LAB"],["f",8,15,"H:ASM"],["f",10,12,"জাতীয় দিবস|Fête nationale|National Day"],["f",11,1,"H:ALS"],["f",12,6,"সংবিধান দিবস|Jour de la Constitution|Constitution Day",1978],["f",12,8,"H:IMM"],["f",12,25,"H:XM"]]},
+{c:"US",r:3,n:"যুক্তরাষ্ট্র|États-Unis|United States",h:[["f",1,1,"H:NY"],["n",1,1,3,"মার্টিন লুথার কিং দিবস|Jour de Martin Luther King|Martin Luther King Jr. Day",1986],["n",2,1,3,"প্রেসিডেন্টস ডে|Jour des Présidents|Presidents' Day"],["n",5,1,-1,"মেমোরিয়াল ডে|Memorial Day|Memorial Day"],["f",6,19,"জুনটিন্থ|Juneteenth|Juneteenth",2021],["f",7,4,"স্বাধীনতা দিবস|Fête de l'Indépendance|Independence Day"],["n",9,1,1,"লেবার ডে|Fête du Travail (US)|Labor Day"],["n",10,1,2,"কলম্বাস দিবস|Jour de Christophe Colomb|Columbus Day"],["f",11,11,"ভেটেরান্স ডে|Jour des Anciens combattants|Veterans Day"],["n",11,4,4,"থ্যাংকসগিভিং|Thanksgiving|Thanksgiving Day"],["f",12,25,"H:XM"]]},
+{c:"CA",r:3,n:"কানাডা|Canada|Canada",h:[["f",1,1,"H:NY"],["e",-2,"H:GF"],["b",5,24,1,"ভিক্টোরিয়া দিবস|Fête de la Reine|Victoria Day"],["f",7,1,"কানাডা দিবস|Fête du Canada|Canada Day"],["n",9,1,1,"লেবার ডে|Fête du Travail|Labour Day"],["f",9,30,"সত্য ও পুনর্মিলন দিবস|Journée de la vérité et de la réconciliation|Truth and Reconciliation Day",2021],["n",10,1,2,"থ্যাংকসগিভিং|Action de grâce|Thanksgiving"],["f",11,11,"স্মরণ দিবস|Jour du Souvenir|Remembrance Day"],["f",12,25,"H:XM"],["f",12,26,"H:BOX"]]},
+{c:"AU",r:4,n:"অস্ট্রেলিয়া|Australie|Australia",h:[["f",1,1,"H:NY"],["f",1,26,"অস্ট্রেলিয়া দিবস|Fête nationale australienne|Australia Day"],["e",-2,"H:GF"],["e",-1,"H:ESAT"],["e",1,"H:EM"],["f",4,25,"H:ANZ"],["n",6,1,2,"H:KB"],["f",12,25,"H:XM"],["f",12,26,"H:BOX"]]},
+{c:"NZ",r:4,n:"নিউজিল্যান্ড|Nouvelle-Zélande|New Zealand",h:[["f",1,1,"H:NY"],["f",1,2,"নববর্ষের দ্বিতীয় দিন|Lendemain du Jour de l'An|Day after New Year's Day"],["f",2,6,"ওয়াইতাঙ্গি দিবস|Jour de Waitangi|Waitangi Day"],["e",-2,"H:GF"],["e",1,"H:EM"],["f",4,25,"H:ANZ"],["n",6,1,1,"H:KB"],["n",10,1,4,"শ্রম দিবস|Fête du Travail|Labour Day"],["f",12,25,"H:XM"],["f",12,26,"H:BOX"]]}];
+const REG=["আফ্রিকা|Afrique|Africa","এশিয়া ও মধ্যপ্রাচ্য|Asie et Moyen-Orient|Asia & Middle East","ইউরোপ|Europe|Europe","আমেরিকা|Amérique du Nord|North America","ওশেনিয়া|Océanie|Oceania"];
+const NM=s=>{s=s.startsWith('H:')?H[s.slice(2)]:s;const[bn,fr,en]=s.split('|');return{bn,fr,en}};
+const tr=s=>s.split('|')[{bn:0,fr:1,en:2}[S.lang]];
+let chf=null;try{const f=new Intl.DateTimeFormat('en-u-ca-chinese',{timeZone:'UTC',month:'numeric',day:'numeric'});f.formatToParts(D(2024,0,1));chf=f}catch(e){}
+function nthWd(y,m,wd,n){if(n>0){const f=D(y,m,1).getUTCDay();return D(y,m,1+(wd-f+7)%7+7*(n-1))}const l=dim(y,m),w=D(y,m,l).getUTCDay();return D(y,m,l-(w-wd+7)%7)}
+function yearEv(y){const key=y+'|'+S.cc.join(',');if(evc[key])return evc[key];const E={},put=(t,k,n,c)=>{const p=P(t);if(p.y!==y)return;const kk=iso(p.y,p.m,p.d);(E[kk]=E[kk]||[]).push({k,n,c})};
+  const hm={},cm={},len=isLeap(y)?366:365,needC=S.cc.some(c=>C.find(x=>x.c===c)?.h.some(r=>r[0]==='c'));
+  for(let i=0;i<len;i++){const t=D(y,0,1+i),p=P(t);const h=hijN(p.y,p.m,p.d);if(h)(hm[h.m+'-'+h.d]=hm[h.m+'-'+h.d]||[]).push(t);
+    if(needC&&chf){try{const q=chf.formatToParts(t),mo=(q.find(x=>x.type==='month')||{}).value,dd=(q.find(x=>x.type==='day')||{}).value;if(/^\d+$/.test(mo))(cm[mo+'-'+dd]=cm[mo+'-'+dd]||[]).push(t)}catch(e){}}}
+  const add=(t,days,k,n,c)=>{for(let j=0;j<(days||1);j++){const u=new Date(t);u.setUTCDate(u.getUTCDate()+j);put(u,k,n,c)}};
+  for(const c of S.cc){const co=C.find(x=>x.c===c);if(!co)continue;
+    for(const r of co.h){const ty=r[0];let since,n;
+      if(ty==='f'){n=NM(r[3]);since=r[4];if(!since||y>=since)put(D(y,r[1]-1,r[2]),'hol',n,c)}
+      else if(ty==='e'){if(y>=1583){const t=easter(y);t.setUTCDate(t.getUTCDate()+r[1]);put(t,'hol',NM(r[2]),c)}}
+      else if(ty==='h'){(hm[r[1]+'-'+r[2]]||[]).forEach(t=>add(t,r[4],'hol',NM(r[3]),c))}
+      else if(ty==='n'){since=r[5];if(!since||y>=since)put(nthWd(y,r[1]-1,r[2],r[3]),'hol',NM(r[4]),c)}
+      else if(ty==='b'){const t=D(y,r[1]-1,r[2]);t.setUTCDate(t.getUTCDate()-(t.getUTCDay()-r[3]+7)%7);put(t,'hol',NM(r[4]),c)}
+      else if(ty==='c'){(cm[r[1]+'-'+r[2]]||[]).forEach(t=>add(t,r[4],'hol',NM(r[3]),c))}
+      else if(ty==='qm'){if(y>=1900&&y<=2099)put(D(y,3,(y%4<2)?4:5),'hol',NM(r[1]),c)}
+      else if(ty==='q'){if(y>=1900&&y<=2099){const v=r[1]==='v',b=y<1980?(v?20.8357:23.2588):(v?20.8431:23.2488),d=Math.floor(b+0.242194*(y-1980)-Math.floor((y-1980)/4));put(D(y,v?2:8,d),'hol',NM(r[2]),c)}}
+      else if(ty==='jb'){(hm['10-1']||[]).forEach(t=>{const u=new Date(t);u.setUTCDate(u.getUTCDate()-((u.getUTCDay()-5+7)%7||7));put(u,'hol',NM(r[1]),c)})}}}
+  for(const k in hm){const[m,d]=k.split('-').map(Number);for(const[hm2,hd,n]of ISL)if(m===hm2&&d===hd)hm[k].forEach(t=>put(t,'isl',n))}
+  return evc[key]=E}
+function evOn(y,m,d){const k=iso(y,m,d),out=(yearEv(y)[k]||[]).filter(e=>e.k==='hol'||S.sets[e.k]);
   if(S.sets.note){(notes[k]||[]).forEach((x,i)=>out.push({k:'note',t:x.t,key:k,i}));const mk=k.slice(4);for(const nk in notes)if(nk!==k&&nk.slice(4)===mk&&+nk.slice(0,4)<y)notes[nk].forEach((x,i)=>{if(x.yr)out.push({k:'note',t:x.t,key:nk,i,yr:y-+nk.slice(0,4)})})}
   return out}
-const evName=e=>e.k==='note'?esc(e.t)+(e.yr?` (${num(e.yr)})`:''):e.n[S.lang];
+const evName=(e,chip)=>e.k==='note'?esc(e.t)+(e.yr?` (${num(e.yr)})`:''):e.n[S.lang]+(chip&&e.c&&S.cc.length>1?` <span class="cc">${e.c}</span>`:'');
 function upcoming(from,days){const r=[];for(let i=0;i<days;i++){const p=P(new Date((from+i)*DAY));const es=evOn(p.y,p.m,p.d);es.forEach(e=>r.push({...p,e,n:from+i}))}return r}
 /* Smart search */
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[০-৯]/g,c=>'০১২৩৪৫৬৭৮৯'.indexOf(c)).replace(/[’']/g,"'").trim();
@@ -291,22 +335,28 @@ function renderCal(){const l=L();
   $('view').innerHTML=S.view==='year'?'<div class="grid">'+l.m.map((mn,m)=>`<div class="m"><h3 data-mo="${m}">${mn}<small>${num(dim(S.y,m))} ${l.days}</small></h3>${monthTable(S.y,m,false)}</div>`).join('')+'</div>'
     :`<div class="big"><div class="mnav"><h2>${l.m[S.m]} ${num(S.y)}</h2><button class="btn" id="mPrev" aria-label="prev">‹</button><button class="btn" id="mNext" aria-label="next">›</button></div><div class="m">${monthTable(S.y,S.m,true)}</div></div>`;
   if($('mPrev')){$('mPrev').onclick=()=>stepM(-1);$('mNext').onclick=()=>stepM(1)}
-  $('legend').innerHTML=[['isl',l.sIsl],['ci',l.sCi],['bd',l.sBd],['note',l.sNote]].filter(x=>S.sets[x[0]]).map(([k,t])=>`<span><i class="k-${k}"></i>${t}</span>`).join('');
+  $('legend').innerHTML=[['hol',l.sHol,S.cc.length],['isl',l.sIsl,S.sets.isl],['note',l.sNote,S.sets.note]].filter(x=>x[2]).map(([k,t])=>`<span><i class="k-${k}"></i>${t}</span>`).join('')+`<div class="hl" style="width:100%">${l.showing}: ${S.cc.length?S.cc.map(c=>tr(C.find(x=>x.c===c).n)).join(', '):l.noneC} · <button id="chg">${l.change}</button></div>`;
+  $('chg').onclick=()=>{S.tab='ev';render();$('ctyCard').scrollIntoView({behavior:'smooth',block:'start'})};
   renderDay()}
 function renderDay(){const l=L(),{y,m,d}=S.sel,diff=dayN(y,m,d)-todayN,es=evOn(y,m,d),hj=hijS(y,m,d),bg=bangla(y,m,d);
   const rel=diff===0?l.isToday:num(Math.abs(diff).toLocaleString('en'))+' '+(diff<0?l.ago:l.later);
   $('dayCard').innerHTML=`<div class="row" style="margin-bottom:10px"><h2 style="margin:0 auto 0 0">${longDate(y,m,d)}</h2><button class="btn" id="cpy">${l.copy}</button></div>
   <div class="kv"><div><span>${l.from}</span><b>${rel}</b></div>${hj?`<div><span>${l.hijri}</span><b>${hj}</b></div>`:''}${bg?`<div><span>${l.bangla}</span><b>${bg}</b></div>`:''}
   <div><span>${l.doy} · ${l.week}</span><b>${num(doy(y,m,d))} · ${num(weekNo(y,m,d))}</b></div><div><span>${l.left}</span><b>${num((isLeap(y)?366:365)-doy(y,m,d))} ${l.days}</b></div></div>
-  <div style="margin-top:12px">${es.map(e=>`<div class="ev"><i class="k-${e.k}"></i><div class="t">${evName(e)}</div>${e.k==='note'&&!e.yr?`<button class="x" data-del="${e.key}|${e.i}" aria-label="delete">×</button>`:''}</div>`).join('')}</div>
+  <div style="margin-top:12px">${es.map(e=>`<div class="ev"><i class="k-${e.k}"></i><div class="t">${evName(e,1)}</div>${e.k==='note'&&!e.yr?`<button class="x" data-del="${e.key}|${e.i}" aria-label="delete">×</button>`:''}</div>`).join('')}</div>
   <form class="add" id="addF"><input type="text" id="noteIn" maxlength="120" placeholder="${l.addPh}"><label class="chk"><input type="checkbox" id="noteYr">${l.yearly}</label><button class="btn p">${l.add}</button></form>`;
   $('addF').onsubmit=e=>{e.preventDefault();const t=$('noteIn').value.trim();if(!t)return;const k=iso(y,m,d);(notes[k]=notes[k]||[]).push({t,yr:$('noteYr').checked});store.set('notes',notes);render()};
   $('dayCard').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const[k,i]=b.dataset.del.split('|');notes[k].splice(+i,1);if(!notes[k].length)delete notes[k];store.set('notes',notes);render()});
   $('cpy').onclick=()=>{const txt=[longDate(y,m,d),hj,bg].filter(Boolean).join(' · ');try{navigator.clipboard.writeText(txt).then(()=>{$('cpy').textContent=l.copied},()=>{})}catch(e){}}}
-function evRow(x,showCount){const l=L(),dd=x.n-todayN;return`<div class="ev"><i class="k-${x.e.k}"></i><div class="t">${evName(x.e)}<small>${longDate(x.y,x.m,x.d)}</small></div>${showCount?`<div class="c">${dd===0?l.today:num(dd)+' '+l.days}</div>`:''}</div>`}
+function evRow(x,showCount){const l=L(),dd=x.n-todayN;return`<div class="ev"><i class="k-${x.e.k}"></i><div class="t">${evName(x.e,1)}<small>${longDate(x.y,x.m,x.d)}</small></div>${showCount?`<div class="c">${dd===0?l.today:num(dd)+' '+l.days}</div>`:''}</div>`}
 function renderEv(){const l=L();
-  $('sets').innerHTML=[['isl',l.sIsl],['ci',l.sCi],['bd',l.sBd],['note',l.sNote]].map(([k,t])=>`<label><input type="checkbox" data-set="${k}"${S.sets[k]?' checked':''}><i class="k-${k}" style="width:9px;height:9px;border-radius:50%"></i>${t}</label>`).join('');
+  $('sets').innerHTML=[['isl',l.sIsl],['note',l.sNote]].map(([k,t])=>`<label><input type="checkbox" data-set="${k}"${S.sets[k]?' checked':''}><i class="k-${k}" style="width:9px;height:9px;border-radius:50%"></i>${t}</label>`).join('');
   $('sets').querySelectorAll('input').forEach(c=>c.onchange=()=>{S.sets[c.dataset.set]=c.checked?1:0;store.set('sets',S.sets);render()});
+  $('hadjL').textContent=l.hadj;$('hadjH').textContent=l.hadjH;$('hadj').innerHTML=[-2,-1,0,1,2].map(v=>`<option value="${v}"${v===hadj?' selected':''}>${v>0?'+':v<0?'−':''}${num(Math.abs(v))} ${l.days}</option>`).join('');
+  $('hadj').onchange=e=>{hadj=+e.target.value;store.set('hadj',hadj);for(const k in hc)delete hc[k];for(const k in evc)delete evc[k];render()};
+  $('ctyT').textContent=l.ctry;$('ctyH').textContent=l.ctryHint;
+  $('ctys').innerHTML=REG.map((rg,ri)=>`<div><h3>${tr(rg)}</h3><div class="row">${C.filter(c=>c.r===ri).map(c=>`<button class="cty${S.cc.includes(c.c)?' on':''}" data-c="${c.c}" aria-pressed="${S.cc.includes(c.c)}">${tr(c.n)}</button>`).join('')}</div></div>`).join('');
+  $('ctys').onclick=e=>{const b=e.target.closest('.cty');if(!b)return;const c=b.dataset.c;S.cc=S.cc.includes(c)?S.cc.filter(x=>x!==c):[...S.cc,c];store.set('cc',S.cc);render()};
   $('upT').textContent=l.up;const up=upcoming(todayN,90);$('upList').innerHTML=up.length?up.map(x=>evRow(x,1)).join(''):`<p class="empty">${l.none}</p>`;
   $('yhT').textContent=fmt(l.yh,{y:S.y});const st=dayN(S.y,0,1),all=upcoming(st,isLeap(S.y)?366:365).filter(x=>x.e.k!=='note');
   $('yhList').innerHTML=all.length?all.map(x=>evRow(x,0)).join(''):`<p class="empty">${l.none}</p>`;
