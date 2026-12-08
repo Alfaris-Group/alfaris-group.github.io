@@ -33,7 +33,7 @@ import java.util.Map;
 
 public class MainActivity extends Activity {
     static final int BG = 0xFF0B3F30, CARD = 0xFF12503F, CARD2 = 0xFF1A5E4B, GOLD = 0xFFF2B632, INK = 0xFFF2F6F3, MUTE = 0xFFA9C4B9, DARK = 0xFF2B1D00;
-    static final String VER = "1.1.0", URL = "https://alfaris-group.github.io/";
+    static final String VER = "1.2.0", URL = "https://alfaris-group.github.io/";
     static final Map<String, String[]> S = new HashMap<>();
 
     static void s(String k, String bn, String fr, String en) { S.put(k, new String[]{bn, fr, en}); }
@@ -84,6 +84,17 @@ public class MainActivity extends Activity {
         s("s1", "স্বাভাবিক", "Normale", "Normal");
         s("s2", "দ্রুত", "Rapide", "Fast");
         s("tile", "টিপস: নোটিফিকেশন প্যানেল টেনে ✎ চাপুন, \"এখন সময়\" বোতামটা যোগ করুন — এক চাপেই সময় শুনবেন।", "Astuce : ajoutez le bouton « Quelle heure ? » aux réglages rapides pour entendre l'heure d'un geste.", "Tip: add the \"What time\" button to Quick Settings to hear the time with one tap.");
+        s("vc", "কণ্ঠ বাছাই", "Choix de la voix", "Choose voice");
+        s("vdef", "ফোনের নিজের কণ্ঠ", "Voix par défaut", "Phone default");
+        s("vn", "কণ্ঠ", "Voix", "Voice");
+        s("vonly", "(ইন্টারনেট লাগে)", "(internet requis)", "(needs internet)");
+        s("pt", "কণ্ঠের ধরন", "Tonalité", "Pitch");
+        s("pt0", "মোটা", "Grave", "Deep");
+        s("pt1", "স্বাভাবিক", "Normale", "Normal");
+        s("pt2", "চিকন", "Aiguë", "High");
+        s("eng", "ফোনের কণ্ঠ সেটিংস (অন্য ইঞ্জিন/কণ্ঠ নামাতে)", "Réglages de synthèse vocale du téléphone", "Phone text-to-speech settings");
+        s("tone", "রিমাইন্ডারের অ্যালার্ম সাউন্ড", "Sonnerie des rappels", "Reminder alarm sound");
+        s("tdef", "ফোনের ডিফল্ট অ্যালার্ম", "Alarme par défaut", "Default alarm");
         s("days", "কোন কোন দিন", "Jours", "Days");
         s("date", "প্রতি ঘণ্টায় সাথে বার ও তারিখও বলবে", "À chaque heure pile, dire aussi la date", "On the hour, also say the day and date");
         s("rem", "রিমাইন্ডার ও ক্যালেন্ডার", "Rappels et agenda", "Reminders & calendar");
@@ -346,6 +357,13 @@ public class MainActivity extends Activity {
         c3.addView(label(t("spd")));
         LinearLayout rsp = row(c3);
         for (int i = 0; i < 3; i++) { final int k = i; chip(rsp, t("s" + i), i == sp.getInt("spd", 1), v -> { sp.edit().putInt("spd", k).apply(); build(); }); }
+        c3.addView(label(t("pt")));
+        LinearLayout rpt = row(c3);
+        for (int i = 0; i < 3; i++) { final int k = i; chip(rpt, t("pt" + i), i == sp.getInt("pitch", 1), v -> { sp.edit().putInt("pitch", k).apply(); build(); }); }
+        c3.addView(label(t("vc")));
+        String vn = Clock.voiceName(this);
+        button(c3, "🎙  " + (vn.isEmpty() ? t("vdef") : vn), CARD2, INK, v -> pickVoice());
+        button(c3, "⚙  " + t("eng"), CARD2, INK, v -> { try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); } catch (Exception ignored) {} });
         CheckBox ch = check(c3, t("chime"), Clock.chime(this));
         ch.setOnCheckedChangeListener((b, x) -> set("chime", x));
         CheckBox ld = check(c3, t("loud"), Clock.loud(this));
@@ -380,6 +398,16 @@ public class MainActivity extends Activity {
             it.addView(x);
         }
         button(c4, t("add"), GOLD, DARK, v -> addReminder());
+        String tn = Clock.tone(this), tl = t("tdef");
+        if (!tn.isEmpty()) { try { tl = android.media.RingtoneManager.getRingtone(this, Uri.parse(tn)).getTitle(this); } catch (Exception ignored) {} }
+        button(c4, "🎵  " + t("tone") + ": " + tl, CARD2, INK, v -> {
+            Intent i = new Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_ALARM)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                    .putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false);
+            if (!Clock.tone(this).isEmpty()) i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI, Uri.parse(Clock.tone(this)));
+            try { startActivityForResult(i, 42); } catch (Exception ignored) {}
+        });
 
         // Battery
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
@@ -531,6 +559,39 @@ public class MainActivity extends Activity {
             if (r.rep > 0) i.putExtra(android.provider.CalendarContract.Events.RRULE, r.rep == 1 ? "FREQ=DAILY" : r.rep == 2 ? "FREQ=WEEKLY" : "FREQ=MONTHLY");
             startActivity(i);
         } catch (Exception ignored) {}
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req == 42 && res == RESULT_OK && data != null) {
+            Uri u = data.getParcelableExtra(android.media.RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+            sp.edit().putString("tone", u == null ? "" : u.toString()).apply();
+            build();
+        }
+    }
+
+    void pickVoice() {
+        if (tts == null) return;
+        final java.util.List<android.speech.tts.Voice> list = new java.util.ArrayList<>();
+        String lang = Clock.locale(Clock.voice(this)).getLanguage();
+        try {
+            for (android.speech.tts.Voice vo : tts.getVoices())
+                if (vo.getLocale() != null && lang.equals(vo.getLocale().getLanguage())) list.add(vo);
+        } catch (Exception ignored) {}
+        java.util.Collections.sort(list, (a, b) -> a.getName().compareTo(b.getName()));
+        String[] items = new String[list.size() + 1];
+        items[0] = t("vdef");
+        for (int i = 0; i < list.size(); i++) {
+            android.speech.tts.Voice vo = list.get(i);
+            items[i + 1] = t("vn") + " " + num(i + 1) + " · " + vo.getLocale().getDisplayCountry() + (vo.isNetworkConnectionRequired() ? " " + t("vonly") : "");
+        }
+        new AlertDialog.Builder(this).setTitle(t("vc")).setItems(items, (d, w) -> {
+            String key = "vname_" + Clock.voice(this);
+            sp.edit().putString(key, w == 0 ? "" : list.get(w - 1).getName()).apply();
+            build();
+            testNow();
+        }).show();
     }
 
     void askMinutes() {

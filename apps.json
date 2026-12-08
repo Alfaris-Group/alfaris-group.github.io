@@ -226,26 +226,23 @@
         "fr": "Annonce l'heure à voix haute toutes les 15 min, 30 min ou à l'intervalle choisi — en bengali, français ou anglais. Plage horaire silencieuse, choix des jours et rappels par voix ou alarme. Sans internet.",
         "en": "Speaks the time every 15 minutes, half hour or any interval you choose — in Bengali, French or English. Quiet hours, chosen days, and voice or alarm reminders. No internet needed."
       },
-      "version": "1.1.0",
+      "version": "1.2.0",
       "date": "2026-12-08",
       "changes": {
         "bn": [
-          "১ ঘণ্টা বা আজকের মতো চুপ করানো",
-          "কণ্ঠের জোর ও বলার গতি বাছাই",
-          "নোটিফিকেশন প্যানেলে \"এখন সময়\" বোতাম — এক চাপে সময় শোনা",
-          "রিমাইন্ডার: কণ্ঠে বা অ্যালার্মে, আগেভাগে মনে করানো, ফোনের ক্যালেন্ডারে যোগ"
+          "কণ্ঠ বদলানো: ফোনে থাকা কণ্ঠগুলো থেকে বাছাই",
+          "কণ্ঠের ধরন: মোটা, স্বাভাবিক বা চিকন",
+          "রিমাইন্ডারের অ্যালার্ম সাউন্ড বাছাই"
         ],
         "fr": [
-          "Pause d'une heure ou pour la journée",
-          "Volume et vitesse de la voix",
-          "Bouton « Quelle heure ? » dans les réglages rapides",
-          "Rappels par voix ou alarme, avec préavis et ajout à l'agenda"
+          "Choix parmi les voix installées sur le téléphone",
+          "Tonalité grave, normale ou aiguë",
+          "Choix de la sonnerie des rappels"
         ],
         "en": [
-          "Pause for an hour or for the rest of the day",
-          "Voice volume and speed",
-          "\"What time\" button in Quick Settings — hear the time with one tap",
-          "Reminders by voice or alarm, with advance notice and phone-calendar add"
+          "Pick from the voices installed on the phone",
+          "Deep, normal or high pitch",
+          "Choose the reminder alarm sound"
         ]
       },
       "file": "apps/voiceclock/voiceclock.apk",

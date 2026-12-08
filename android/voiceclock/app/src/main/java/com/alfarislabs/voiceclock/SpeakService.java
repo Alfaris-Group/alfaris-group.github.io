@@ -85,7 +85,8 @@ public class SpeakService extends Service {
         final String say = text;
         if (alarm) {
             try {
-                Uri u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM);
+                String tn = Clock.tone(this);
+                Uri u = tn.isEmpty() ? RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM) : Uri.parse(tn);
                 if (u == null) u = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
                 ring = RingtoneManager.getRingtone(this, u);
                 if (ring != null) {
@@ -126,6 +127,13 @@ public class SpeakService extends Service {
                     .setUsage(loud ? AudioAttributes.USAGE_ALARM : AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
             tts.setSpeechRate(Clock.rate(this));
+            tts.setPitch(Clock.pitch(this));
+            String vn = Clock.voiceName(this);
+            if (!vn.isEmpty() && r != TextToSpeech.LANG_MISSING_DATA && r != TextToSpeech.LANG_NOT_SUPPORTED) {
+                try {
+                    for (android.speech.tts.Voice vo : tts.getVoices()) if (vn.equals(vo.getName())) { tts.setVoice(vo); break; }
+                } catch (Exception ignored) {}
+            }
             tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                 @Override public void onStart(String id) {}
                 @Override public void onDone(String id) { h.post(SpeakService.this::finish); }
