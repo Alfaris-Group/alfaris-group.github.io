@@ -148,26 +148,17 @@
         "fr": "Calendrier de n'importe quelle année de 1 à 9999. Dates hégiriennes et bengalies, jours fériés de 20 pays (Bangladesh, Côte d'Ivoire, Asie, Europe, Amérique, Océanie), fêtes islamiques, notes et anniversaires, calcul d'âge et de jours — fonctionne hors ligne.",
         "en": "A calendar for any year from 1 to 9999. Hijri and Bangla dates, public holidays for 20 countries (Bangladesh, Côte d'Ivoire, Asia, Europe, Americas, Oceania), Islamic days, notes and birthdays, age and date calculators — works offline."
       },
-      "version": "2.1.0",
-      "date": "2026-12-03",
+      "version": "2.2.0",
+      "date": "2026-12-08",
       "changes": {
         "bn": [
-          "২০টি দেশের সরকারি ছুটি — যে দেশ বাছবেন, তার ছুটি ক্যালেন্ডারে আসবে",
-          "একসাথে একাধিক দেশ বাছা যায়, প্রতিটি ছুটির পাশে দেশের কোড",
-          "হিজরি তারিখ ±২ দিন সমন্বয় (চাঁদ দেখা অনুযায়ী)",
-          "বাংলাদেশে জুলাই গণঅভ্যুত্থান দিবস ও জুমাতুল বিদা যোগ"
+          "\"টুলস\" ট্যাবে নতুন \"অ্যাপ সম্পর্কে\" অংশ: Alfaris Labs, প্রতিষ্ঠাতা ও শেয়ার বাটন"
         ],
         "fr": [
-          "Jours fériés de 20 pays : ceux des pays choisis apparaissent dans le calendrier",
-          "Plusieurs pays à la fois, avec le code du pays à côté de chaque fête",
-          "Ajustement de la date hégirienne ±2 jours (observation de la lune)",
-          "Ajout de la Journée du soulèvement de juillet et de Jumatul Bida (Bangladesh)"
+          "Nouvelle section « À propos » dans l'onglet Outils : Alfaris Labs, fondateur et bouton de partage"
         ],
         "en": [
-          "Public holidays for 20 countries — pick countries and their holidays appear in the calendar",
-          "Several countries at once, with a country code next to each holiday",
-          "Hijri date adjustment ±2 days (moon sighting)",
-          "Added July Uprising Day and Jumatul Bida for Bangladesh"
+          "New \"About\" section in the Tools tab: Alfaris Labs, founder and a share button"
         ]
       },
       "screens": [
@@ -196,17 +187,17 @@
         "fr": "Versets et invocations du Coran et des hadiths authentiques — mauvais œil, djinns, magie, maladie, enfants, matin et soir, sommeil, maison. Récitation de Mishary Alafasy, lecture continue, compteur et suivi quotidien — fonctionne hors ligne (interface en bengali et anglais).",
         "en": "Verses and duas from the Quran and authentic hadith — for the evil eye, jinn, magic, illness, children, morning/evening, sleep and home. Mishary Alafasy recitation, play-all, counters and a daily tracker — works offline."
       },
-      "version": "1.0.0",
+      "version": "1.1.0",
       "date": "2026-12-08",
       "changes": {
         "bn": [
-          "প্রথম প্রকাশ"
+          "নতুন \"অ্যাপ সম্পর্কে\" পাতা: Alfaris Labs, প্রতিষ্ঠাতা, সূত্র ও শেয়ার বাটন"
         ],
         "fr": [
-          "Première version"
+          "Nouvelle page « À propos » : Alfaris Labs, fondateur, sources et bouton de partage"
         ],
         "en": [
-          "First release"
+          "New \"About\" page: Alfaris Labs, founder, sources and a share button"
         ]
       },
       "screens": [

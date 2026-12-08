@@ -110,6 +110,8 @@ td{text-align:center;padding:1px}
 .tog{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
 .tog label{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:var(--card);font-size:14px}
 .empty{color:var(--mute);padding:8px 0}
+.ab{text-align:center}.ab svg{display:block;margin:4px auto 8px}.ab h2{color:var(--acc);font-size:26px;margin:2px 0}.ab p{margin:4px 0;color:var(--mute)}.ab .fd{color:var(--ink);font-weight:700;font-size:16px;margin-top:10px}
+.abi p{margin:0 0 8px;line-height:1.6;color:var(--mute)}.abs{width:100%;margin-top:12px;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--g2);color:var(--ink);font-weight:700;font-size:16px}
 .note{font-size:13px;color:var(--mute);margin-top:22px;text-align:center}
 [hidden]{display:none!important}
 @media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}.leaf{grid-template-columns:minmax(0,1fr)}.pad,.big .lab{display:none}.tabs button{font-size:14px;height:46px}.yr{width:100%;margin-right:0}}
@@ -152,7 +154,10 @@ td{text-align:center;padding:1px}
     <section class="card"><h2 id="c1T"></h2><div class="f2"><label><span id="c1a"></span><input type="date" id="dA"></label><label><span id="c1b"></span><input type="date" id="dB"></label></div><div class="res" id="r1"></div></section>
     <section class="card"><h2 id="c2T"></h2><div class="f2"><label><span id="c2a"></span><input type="date" id="bd"></label></div><div class="res" id="r2"></div></section>
     <section class="card"><h2 id="c3T"></h2><div class="f2"><label><span id="c3a"></span><input type="date" id="aD"></label><label><span id="c3b"></span><input type="number" id="aN" inputmode="numeric" value="90"></label></div><div class="res" id="r3"></div></section>
-  </div></section>
+  </div>
+  <section class="card ab" id="abCard" style="margin-top:14px"><svg viewBox="0 0 100 100" width="88" height="88" aria-hidden="true"><rect width="100" height="100" rx="24" fill="#18574a"/><path d="M50 14l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6-4.5-4.1 6-.7z" fill="#f2c14e"/><path d="M30 80L50 36 70 80M38 64h24" fill="none" stroke="#f2c14e" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Alfaris Labs</h2><p id="abTag"></p><p class="fd" id="abFd"></p><p>Developed by Saleh Ahmed<br>Alfaris Labs · Bouaké, Côte d'Ivoire</p></section>
+  <section class="card abi" id="abInfo"><h2 id="abT"></h2><p id="abD"></p><button class="abs" id="abShare"></button><p class="note" style="margin-top:12px">© 2026 Alfaris Labs · Saleh Ahmed. All rights reserved.</p></section>
+  </section>
   <p class="note" id="note"></p>
 </main>
 <script>
@@ -373,12 +378,15 @@ function renderTools(){const l=L();
     $('r2').innerHTML=`<b>${fmt(l.ymd,r)}</b><span>${l.age.replace('{wd}',l.D[D(bd.y,bd.m,bd.d).getUTCDay()]).replace('{d}',num((todayN-dayN(bd.y,bd.m,bd.d)).toLocaleString('en'))).replace('{n}',num(Math.round(nb/DAY)-todayN))}</span>`}else $('r2').innerHTML='';
   const ad=pd($('aD').value),an=parseInt($('aN').value,10);
   if(ad&&!isNaN(an)){const p=P(new Date((dayN(ad.y,ad.m,ad.d)+an)*DAY));$('r3').innerHTML=p.y>=1&&p.y<=9999?`<b>${longDate(p.y,p.m,p.d)}</b><span>${[hijS(p.y,p.m,p.d),bangla(p.y,p.m,p.d)].filter(Boolean).join(' · ')}</span>`:''}else $('r3').innerHTML=''}
+const AB={"bn": {"h": "অ্যাপ সম্পর্কে", "tag": "আন্তরিকতায় গড়া উপকারী অ্যাপ", "fd": "প্রতিষ্ঠাতা: সালেহ আহমেদ", "sh": "↗ শেয়ার", "cp": "লিংক কপি হয়েছে ✓", "d": "১ থেকে ৯৯৯৯ সালের যেকোনো বছরের ক্যালেন্ডার। হিজরি ও বাংলা তারিখ, ২০টি দেশের সরকারি ছুটি (বাংলাদেশ, আইভরি কোস্ট, এশিয়া, ইউরোপ, আমেরিকা, অস্ট্রেলিয়া), ঈদ-রমজানসহ ইসলামি দিন, নোট ও জন্মদিন, বয়স ও দিনের হিসাব — নেট ছাড়াও চলে।"}, "fr": {"h": "À propos de l'application", "tag": "Des applications utiles, faites avec soin", "fd": "Fondateur : Saleh Ahmed", "sh": "↗ Partager", "cp": "Lien copié ✓", "d": "Calendrier de n'importe quelle année de 1 à 9999. Dates hégiriennes et bengalies, jours fériés de 20 pays (Bangladesh, Côte d'Ivoire, Asie, Europe, Amérique, Océanie), fêtes islamiques, notes et anniversaires, calcul d'âge et de jours — fonctionne hors ligne."}, "en": {"h": "About the app", "tag": "Useful apps made with care", "fd": "Founder: Saleh Ahmed", "sh": "↗ Share", "cp": "Link copied ✓", "d": "A calendar for any year from 1 to 9999. Hijri and Bangla dates, public holidays for 20 countries (Bangladesh, Côte d'Ivoire, Asia, Europe, Americas, Oceania), Islamic days, notes and birthdays, age and date calculators — works offline."}},AB_VER='2.2.0',AB_URL='https://alfaris-group.github.io/';
+function renderAbout(){const a=AB[S.lang]||AB.en;$('abTag').textContent=a.tag;$('abFd').textContent=a.fd;$('abT').textContent=(a.h)+' · Alfaris Calendar v'+AB_VER;$('abD').textContent=a.d;$('abShare').textContent=a.sh}
+$('abShare').onclick=()=>{const a=AB[S.lang]||AB.en;if(navigator.share)navigator.share({title:'Alfaris Calendar',text:a.d,url:AB_URL}).catch(()=>{});else{try{navigator.clipboard.writeText(AB_URL);$('abShare').textContent=a.cp;setTimeout(renderAbout,1800)}catch(_){}}};
 function render(){const l=L();document.documentElement.lang=S.lang;
   document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   $('q').placeholder=l.ph;$('chips').innerHTML=l.ex.map(x=>`<button>${x}</button>`).join('');
   document.querySelectorAll('#tabs button').forEach(b=>{b.textContent=l[{cal:'tCal',ev:'tEv',tools:'tTools'}[b.dataset.t]];b.classList.toggle('on',b.dataset.t===S.tab)});
   ['cal','ev','tools'].forEach(t=>$('p-'+t).hidden=S.tab!==t);
-  renderLeaf();if(S.tab==='cal')renderCal();if(S.tab==='ev')renderEv();if(S.tab==='tools')renderTools();
+  renderLeaf();if(S.tab==='cal')renderCal();if(S.tab==='ev')renderEv();if(S.tab==='tools'){renderTools();renderAbout()}
   $('note').textContent=l.note+' © Alfaris Labs'}
 function setY(y){y=Math.round(+y);if(!(y>=1&&y<=9999))return;S.y=y;render()}
 function stepM(k){let m=S.m+k,y=S.y;if(m<0){m=11;y--}if(m>11){m=0;y++}if(y<1||y>9999)return;S.m=m;S.y=y;render()}

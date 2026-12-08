@@ -196,7 +196,7 @@ function render(){
   const box = document.getElementById("apps"); box.innerHTML = "";
   if(FAILED){box.appendChild(el("div","msg",esc(t.err)));return}
   if(!DATA){box.appendChild(el("div","msg",esc(t.load)));return}
-  DATA.apps.forEach(a=>{
+  [...DATA.apps].sort((x,y)=>(x.status==='soon')-(y.status==='soon')||String(y.date||'').localeCompare(String(x.date||''))).forEach(a=>{
     const c = el("article","card"); c.id = a.id;
     const ic = a.icon ? `<img src="${esc(a.icon)}" alt="" width="84" height="84">` : esc(a.emoji||"📱");
     let chips = "";
