@@ -210,6 +210,39 @@
       "file": "apps/ruqyah/ruqyah.apk",
       "size": "60.0 MB",
       "sha256": "7cbf304a837cf64df403afc977b67be09eaea9ac59abe23e5e2f7a773a4b67f1"
+    },
+    {
+      "id": "voiceclock",
+      "status": "live",
+      "type": "apk",
+      "icon": "icons/voiceclock.png",
+      "name": {
+        "bn": "কথা বলা ঘড়ি",
+        "fr": "Horloge parlante",
+        "en": "Talking Clock"
+      },
+      "tagline": {
+        "bn": "১৫ মিনিট, আধা ঘণ্টা বা আপনার বাছাই করা বিরতিতে মুখে সময় বলে দেয় — বাংলা, ফরাসি বা ইংরেজিতে। রাতে চুপ থাকার সময়, দিন বাছাই, আর কণ্ঠ বা অ্যালার্মসহ রিমাইন্ডার। ইন্টারনেট লাগে না।",
+        "fr": "Annonce l'heure à voix haute toutes les 15 min, 30 min ou à l'intervalle choisi — en bengali, français ou anglais. Plage horaire silencieuse, choix des jours et rappels par voix ou alarme. Sans internet.",
+        "en": "Speaks the time every 15 minutes, half hour or any interval you choose — in Bengali, French or English. Quiet hours, chosen days, and voice or alarm reminders. No internet needed."
+      },
+      "version": "1.0.0",
+      "date": "2026-12-08",
+      "changes": {
+        "bn": [
+          "প্রথম প্রকাশ"
+        ],
+        "fr": [
+          "Première version"
+        ],
+        "en": [
+          "First release"
+        ]
+      },
+      "file": "apps/voiceclock/voiceclock.apk",
+      "size": "0.1 MB",
+      "sha256": "3739f28aab2a81c76be603112db8d377b4d248302479607b333b28bc271362cd",
+      "android": "7.0+"
     }
   ]
 }
