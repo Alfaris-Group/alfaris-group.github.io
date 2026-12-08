@@ -180,6 +180,42 @@
       "size": "0.4 MB",
       "sha256": "ba80c3e8b67db63d283fcf15dfadc5cfa639006783594bc8038ef1d587a9b5a9",
       "android": "7.0+"
+    },
+    {
+      "id": "ruqyah",
+      "status": "soon",
+      "type": "apk",
+      "icon": "icons/ruqyah.png",
+      "name": {
+        "bn": "রুকিয়া",
+        "fr": "Roqya",
+        "en": "Ruqyah"
+      },
+      "tagline": {
+        "bn": "কুরআন ও সহিহ হাদীসের দোয়া ও আয়াত — নজর, জিন, জাদু, রোগ, শিশু, সকাল-সন্ধ্যা, ঘুম ও ঘরের জন্য। মিশারি আলাফাসির তিলাওয়াত, প্লে-অল, গণনা ও দৈনিক ট্র্যাকার — ইন্টারনেট ছাড়াই চলে।",
+        "fr": "Versets et invocations du Coran et des hadiths authentiques — mauvais œil, djinns, magie, maladie, enfants, matin et soir, sommeil, maison. Récitation de Mishary Alafasy, lecture continue, compteur et suivi quotidien — fonctionne hors ligne (interface en bengali et anglais).",
+        "en": "Verses and duas from the Quran and authentic hadith — for the evil eye, jinn, magic, illness, children, morning/evening, sleep and home. Mishary Alafasy recitation, play-all, counters and a daily tracker — works offline."
+      },
+      "version": "1.0.0",
+      "date": "2026-12-08",
+      "changes": {
+        "bn": [
+          "প্রথম প্রকাশ"
+        ],
+        "fr": [
+          "Première version"
+        ],
+        "en": [
+          "First release"
+        ]
+      },
+      "screens": [
+        "shots/ruqyah-1.jpg",
+        "shots/ruqyah-2.jpg",
+        "shots/ruqyah-3.jpg",
+        "shots/ruqyah-4.jpg"
+      ],
+      "android": "7.0+"
     }
   ]
 }
