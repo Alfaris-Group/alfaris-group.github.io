@@ -1,0 +1,386 @@
+package com.alfarislabs.voiceclock;
+
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.app.TimePickerDialog;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.PowerManager;
+import android.provider.Settings;
+import android.speech.tts.TextToSpeech;
+import android.text.InputType;
+import android.util.TypedValue;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.TextView;
+
+import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
+
+public class MainActivity extends Activity {
+    static final int BG = 0xFF0B3F30, CARD = 0xFF12503F, CARD2 = 0xFF1A5E4B, GOLD = 0xFFF2B632, INK = 0xFFF2F6F3, MUTE = 0xFFA9C4B9, DARK = 0xFF2B1D00;
+    static final String VER = "1.0.0", URL = "https://alfaris-group.github.io/";
+    static final Map<String, String[]> S = new HashMap<>();
+
+    static void s(String k, String bn, String fr, String en) { S.put(k, new String[]{bn, fr, en}); }
+
+    static {
+        s("app", "কথা বলা ঘড়ি", "Horloge parlante", "Talking Clock");
+        s("sub", "নির্দিষ্ট সময় পর পর মুখে সময় বলে দেয়", "Annonce l'heure à voix haute à intervalles réguliers", "Speaks the time aloud at regular intervals");
+        s("on", "চালু আছে — ছুঁয়ে বন্ধ করুন", "Activée — touchez pour arrêter", "On — tap to turn off");
+        s("off", "বন্ধ আছে — ছুঁয়ে চালু করুন", "Désactivée — touchez pour activer", "Off — tap to turn on");
+        s("next", "পরের ঘোষণা:", "Prochaine annonce :", "Next announcement:");
+        s("every", "কতক্ষণ পর পর বলবে", "Fréquence", "How often");
+        s("min", "মিনিট", "min", "min");
+        s("hr", "১ ঘণ্টা", "1 h", "1 hour");
+        s("own", "নিজে লিখুন", "Autre", "Custom");
+        s("ownq", "কত মিনিট পর পর? (৫ – ৭২০)", "Toutes les combien de minutes ? (5 – 720)", "Every how many minutes? (5 – 720)");
+        s("ok", "ঠিক আছে", "OK", "OK");
+        s("cancel", "বাতিল", "Annuler", "Cancel");
+        s("when", "কখন বলবে", "Plage horaire", "Active hours");
+        s("from", "শুরু", "De", "From");
+        s("to", "শেষ", "À", "To");
+        s("all", "সারাদিন", "Toute la journée", "All day");
+        s("quiet", "এর বাইরে চুপ থাকবে", "En dehors, silence", "Silent outside these hours");
+        s("voice", "কোন ভাষায় বলবে", "Langue de la voix", "Voice language");
+        s("chime", "বলার আগে ছোট্ট টুং শব্দ", "Petit bip avant l'annonce", "Short beep before speaking");
+        s("loud", "ফোন সাইলেন্টে থাকলেও বলবে (অ্যালার্মের ভলিউমে)", "Parler même en mode silencieux (volume d'alarme)", "Speak even on silent (alarm volume)");
+        s("test", "▶  এখনই শুনুন", "▶  Écouter maintenant", "▶  Hear it now");
+        s("ttsok", "এই ফোনে এই ভাষার কণ্ঠ আছে ✓", "La voix de cette langue est installée ✓", "A voice for this language is installed ✓");
+        s("ttsno", "এই ফোনে এই ভাষার কণ্ঠ নেই, তাই ইংরেজিতে বলবে। নিচের বোতাম চেপে কণ্ঠ নামিয়ে নিন।", "Aucune voix pour cette langue : l'heure sera dite en anglais. Installez la voix ci-dessous.", "No voice for this language on this phone, so it will speak English. Install the voice below.");
+        s("ttsget", "কণ্ঠ ইনস্টল করুন", "Installer la voix", "Install voice");
+        s("batt", "ব্যাটারি সেভার যেন ঘড়িটা বন্ধ না করে — এখানে চাপুন", "Empêcher l'économie de batterie d'arrêter l'horloge", "Stop battery saver from pausing the clock");
+        s("about", "অ্যাপ সম্পর্কে", "À propos de l'application", "About the app");
+        s("tag", "আন্তরিকতায় গড়া উপকারী অ্যাপ", "Des applications utiles, faites avec soin", "Useful apps made with care");
+        s("fd", "প্রতিষ্ঠাতা: সালেহ আহমেদ", "Fondateur : Saleh Ahmed", "Founder: Saleh Ahmed");
+        s("desc", "কাজের মাঝেও সময়ের খেয়াল রাখতে: আপনার বাছাই করা বিরতিতে ঘড়ি মুখে সময় বলে দেবে — বাংলা, ফরাসি বা ইংরেজিতে। ইন্টারনেট লাগে না।",
+          "Pour garder l'heure en tête pendant le travail : l'horloge annonce l'heure à l'intervalle choisi, en bengali, français ou anglais. Sans internet.",
+          "Keep track of time while you work: the clock speaks the time at the interval you choose, in Bengali, French or English. No internet needed.");
+        s("share", "↗  শেয়ার", "↗  Partager", "↗  Share");
+    }
+
+    SharedPreferences sp;
+    TextToSpeech tts;
+    Boolean ttsHas;
+    final Handler h = new Handler(Looper.getMainLooper());
+    TextView clock, nextTv;
+    final Runnable tick = new Runnable() {
+        @Override public void run() { updateClock(); h.postDelayed(this, 1000); }
+    };
+
+    int li() { String u = Clock.ui(this); return "fr".equals(u) ? 1 : "en".equals(u) ? 2 : 0; }
+    String t(String k) { String[] v = S.get(k); return v == null ? k : v[li()]; }
+    int dp(float v) { return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics()); }
+
+    @Override
+    protected void onCreate(Bundle b) {
+        super.onCreate(b);
+        sp = Clock.sp(this);
+        build();
+        checkVoice();
+    }
+
+    @Override protected void onResume() { super.onResume(); h.post(tick); if (Clock.on(this)) Clock.schedule(this); }
+    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
+    @Override protected void onDestroy() { if (tts != null) tts.shutdown(); super.onDestroy(); }
+
+    void checkVoice() {
+        ttsHas = null;
+        if (tts != null) { tts.shutdown(); tts = null; }
+        tts = new TextToSpeech(this, st -> {
+            if (st == TextToSpeech.SUCCESS) {
+                int r = tts.isLanguageAvailable(Clock.locale(Clock.voice(this)));
+                ttsHas = r >= TextToSpeech.LANG_AVAILABLE;
+            } else ttsHas = false;
+            runOnUiThread(this::build);
+        });
+    }
+
+    GradientDrawable round(int color, float r) {
+        GradientDrawable g = new GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(dp(r));
+        return g;
+    }
+
+    TextView text(String s, float size, int color, boolean bold) {
+        TextView v = new TextView(this);
+        v.setText(s);
+        v.setTextSize(size);
+        v.setTextColor(color);
+        if (bold) v.setTypeface(Typeface.DEFAULT_BOLD);
+        v.setLineSpacing(0, 1.15f);
+        return v;
+    }
+
+    LinearLayout card(LinearLayout root) {
+        LinearLayout c = new LinearLayout(this);
+        c.setOrientation(LinearLayout.VERTICAL);
+        c.setBackground(round(CARD, 20));
+        c.setPadding(dp(16), dp(14), dp(16), dp(16));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(12);
+        root.addView(c, lp);
+        return c;
+    }
+
+    TextView chip(LinearLayout row, String label, boolean on, View.OnClickListener l) {
+        TextView v = text(label, 15, on ? DARK : INK, on);
+        v.setGravity(Gravity.CENTER);
+        v.setPadding(dp(12), dp(10), dp(12), dp(10));
+        v.setBackground(round(on ? GOLD : CARD2, 14));
+        v.setOnClickListener(l);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, -2, 1);
+        lp.setMargins(dp(3), dp(3), dp(3), dp(3));
+        row.addView(v, lp);
+        return v;
+    }
+
+    LinearLayout row(LinearLayout parent) {
+        LinearLayout r = new LinearLayout(this);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        parent.addView(r, new LinearLayout.LayoutParams(-1, -2));
+        return r;
+    }
+
+    TextView button(LinearLayout parent, String label, int bg, int fg, View.OnClickListener l) {
+        TextView v = text(label, 17, fg, true);
+        v.setGravity(Gravity.CENTER);
+        v.setPadding(dp(14), dp(14), dp(14), dp(14));
+        v.setBackground(round(bg, 16));
+        v.setOnClickListener(l);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(10);
+        parent.addView(v, lp);
+        return v;
+    }
+
+    String hm(int m) { return Clock.display(Clock.ui(this), m / 60, m % 60); }
+    String num(int n) { return li() == 0 ? Clock.bnDigits(n) : String.valueOf(n); }
+
+    void set(String k, Object v) {
+        SharedPreferences.Editor e = sp.edit();
+        if (v instanceof Boolean) e.putBoolean(k, (Boolean) v);
+        else if (v instanceof Integer) e.putInt(k, (Integer) v);
+        else e.putString(k, String.valueOf(v));
+        e.apply();
+        Clock.schedule(this);
+    }
+
+    void build() {
+        ScrollView sv = new ScrollView(this);
+        sv.setBackgroundColor(BG);
+        sv.setFillViewport(true);
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(16), dp(18), dp(16), dp(28));
+        sv.addView(root);
+
+        // Header: title + interface language
+        LinearLayout hd = row(root);
+        hd.setGravity(Gravity.CENTER_VERTICAL);
+        TextView title = text(t("app"), 24, GOLD, true);
+        hd.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        String[] uis = {"bn", "fr", "en"}, uil = {"বাং", "FR", "EN"};
+        for (int i = 0; i < 3; i++) {
+            final String u = uis[i];
+            TextView c = text(uil[i], 14, u.equals(Clock.ui(this)) ? DARK : INK, true);
+            c.setPadding(dp(10), dp(6), dp(10), dp(6));
+            c.setBackground(round(u.equals(Clock.ui(this)) ? GOLD : CARD2, 12));
+            c.setOnClickListener(v -> { set("ui", u); build(); });
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
+            lp.leftMargin = dp(6);
+            hd.addView(c, lp);
+        }
+        root.addView(text(t("sub"), 14, MUTE, false));
+
+        // Big clock + on/off
+        LinearLayout c0 = card(root);
+        clock = text("", 44, INK, true);
+        clock.setGravity(Gravity.CENTER);
+        c0.addView(clock);
+        nextTv = text("", 15, MUTE, false);
+        nextTv.setGravity(Gravity.CENTER);
+        c0.addView(nextTv);
+        final boolean on = Clock.on(this);
+        button(c0, on ? t("on") : t("off"), on ? GOLD : CARD2, on ? DARK : INK, v -> {
+            boolean n = !Clock.on(this);
+            set("on", n);
+            if (n) askNotify();
+            build();
+        });
+        button(c0, t("test"), CARD2, INK, v -> testNow());
+
+        // Interval
+        LinearLayout c1 = card(root);
+        c1.addView(text(t("every"), 17, INK, true));
+        int iv = Clock.interval(this);
+        int[] opts = {5, 10, 15, 30, 60};
+        LinearLayout r1 = row(c1), r2 = row(c1);
+        boolean preset = false;
+        for (int i = 0; i < opts.length; i++) {
+            final int o = opts[i];
+            if (o == iv) preset = true;
+            String lab = o == 60 ? t("hr") : num(o) + " " + t("min");
+            chip(i < 3 ? r1 : r2, lab, o == iv, v -> { set("iv", o); build(); });
+        }
+        chip(r2, preset ? t("own") : num(iv) + " " + t("min") + " ✎", !preset, v -> askMinutes());
+
+        // Active hours
+        LinearLayout c2 = card(root);
+        c2.addView(text(t("when"), 17, INK, true));
+        boolean allDay = Clock.from(this) == Clock.to(this);
+        LinearLayout r3 = row(c2);
+        chip(r3, t("from") + "  " + hm(Clock.from(this)), false, v -> pickTime("from"));
+        chip(r3, t("to") + "  " + hm(Clock.to(this)), false, v -> pickTime("to"));
+        LinearLayout r4 = row(c2);
+        chip(r4, t("all"), allDay, v -> {
+            if (Clock.from(this) == Clock.to(this)) { set("from", 7 * 60); set("to", 22 * 60); }
+            else { set("from", 0); set("to", 0); }
+            build();
+        });
+        if (!allDay) c2.addView(text(t("quiet"), 13, MUTE, false));
+
+        // Voice language
+        LinearLayout c3 = card(root);
+        c3.addView(text(t("voice"), 17, INK, true));
+        LinearLayout r5 = row(c3);
+        String[] vs = {"bn", "fr", "en"}, vl = {"বাংলা", "Français", "English"};
+        for (int i = 0; i < 3; i++) {
+            final String vv = vs[i];
+            chip(r5, vl[i], vv.equals(Clock.voice(this)), v -> { set("voice", vv); checkVoice(); });
+        }
+        if (ttsHas != null) {
+            TextView st = text(ttsHas ? t("ttsok") : t("ttsno"), 13.5f, ttsHas ? 0xFF8EE0B8 : 0xFFFFC46B, false);
+            st.setPadding(0, dp(8), 0, 0);
+            c3.addView(st);
+            if (!ttsHas) button(c3, t("ttsget"), GOLD, DARK, v -> installVoice());
+        }
+        CheckBox ch = check(c3, t("chime"), Clock.chime(this));
+        ch.setOnCheckedChangeListener((b, x) -> set("chime", x));
+        CheckBox ld = check(c3, t("loud"), Clock.loud(this));
+        ld.setOnCheckedChangeListener((b, x) -> set("loud", x));
+
+        // Battery
+        PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
+        if (Build.VERSION.SDK_INT >= 23 && pm != null && !pm.isIgnoringBatteryOptimizations(getPackageName())) {
+            button(root, "🔋  " + t("batt"), CARD, INK, v -> {
+                try {
+                    startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getPackageName())));
+                } catch (Exception e) {
+                    try { startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)); } catch (Exception ignored) {}
+                }
+            });
+        }
+
+        // About
+        TextView ah = text(t("about"), 17, GOLD, true);
+        ah.setPadding(dp(4), dp(22), 0, 0);
+        root.addView(ah);
+        LinearLayout ab = card(root);
+        ab.setGravity(Gravity.CENTER_HORIZONTAL);
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.mipmap.ic_launcher);
+        ab.addView(logo, new LinearLayout.LayoutParams(dp(72), dp(72)));
+        TextView brand = text("Alfaris Labs", 26, GOLD, true);
+        brand.setGravity(Gravity.CENTER);
+        ab.addView(brand);
+        TextView tg = text(t("tag"), 14, MUTE, false); tg.setGravity(Gravity.CENTER); ab.addView(tg);
+        TextView fd = text(t("fd"), 16, INK, true); fd.setGravity(Gravity.CENTER); fd.setPadding(0, dp(8), 0, 0); ab.addView(fd);
+        TextView dv = text("Developed by Saleh Ahmed\nAlfaris Labs · Bouaké, Côte d'Ivoire", 14, MUTE, false); dv.setGravity(Gravity.CENTER); ab.addView(dv);
+        LinearLayout ai = card(root);
+        ai.addView(text(t("app") + "  v" + VER, 17, INK, true));
+        TextView ds = text(t("desc"), 14, MUTE, false); ds.setPadding(0, dp(6), 0, 0); ai.addView(ds);
+        button(ai, t("share"), CARD2, INK, v -> {
+            Intent s = new Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, t("app") + " – Alfaris Labs\n" + URL);
+            startActivity(Intent.createChooser(s, t("share").replace("↗", "").trim()));
+        });
+        TextView cp = text("© 2026 Alfaris Labs · Saleh Ahmed. All rights reserved.", 12, MUTE, false);
+        cp.setGravity(Gravity.CENTER);
+        cp.setPadding(0, dp(16), 0, 0);
+        root.addView(cp);
+
+        setContentView(sv);
+        updateClock();
+    }
+
+    CheckBox check(LinearLayout parent, String label, boolean on) {
+        CheckBox c = new CheckBox(this);
+        c.setText(label);
+        c.setTextColor(INK);
+        c.setTextSize(15);
+        c.setChecked(on);
+        if (Build.VERSION.SDK_INT >= 21) c.setButtonTintList(android.content.res.ColorStateList.valueOf(GOLD));
+        c.setPadding(dp(4), dp(8), 0, dp(8));
+        parent.addView(c);
+        return c;
+    }
+
+    void updateClock() {
+        if (clock == null) return;
+        Calendar n = Calendar.getInstance();
+        clock.setText(Clock.display(Clock.ui(this), n.get(Calendar.HOUR_OF_DAY), n.get(Calendar.MINUTE)));
+        if (Clock.on(this)) {
+            Calendar k = Clock.nextSpoken(this);
+            nextTv.setText(t("next") + " " + Clock.display(Clock.ui(this), k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE)));
+        } else nextTv.setText("");
+    }
+
+    void askMinutes() {
+        final EditText e = new EditText(this);
+        e.setInputType(InputType.TYPE_CLASS_NUMBER);
+        e.setText(String.valueOf(Clock.interval(this)));
+        e.setSelectAllOnFocus(true);
+        new AlertDialog.Builder(this).setTitle(t("ownq")).setView(e)
+                .setPositiveButton(t("ok"), (d, w) -> {
+                    try {
+                        int v = Integer.parseInt(e.getText().toString().trim());
+                        set("iv", Math.max(5, Math.min(720, v)));
+                    } catch (Exception ignored) {}
+                    build();
+                })
+                .setNegativeButton(t("cancel"), null).show();
+    }
+
+    void pickTime(final String key) {
+        int m = "from".equals(key) ? Clock.from(this) : Clock.to(this);
+        new TimePickerDialog(this, (tp, hh, mm) -> { set(key, hh * 60 + mm); build(); }, m / 60, m % 60, !"en".equals(Clock.ui(this)) && !"bn".equals(Clock.ui(this))).show();
+    }
+
+    void testNow() {
+        Calendar n = Calendar.getInstance();
+        Intent s = new Intent(this, SpeakService.class)
+                .putExtra("h", n.get(Calendar.HOUR_OF_DAY)).putExtra("m", n.get(Calendar.MINUTE));
+        try {
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(s); else startService(s);
+        } catch (Exception ignored) {}
+    }
+
+    void installVoice() {
+        try {
+            startActivity(new Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA));
+        } catch (Exception e) {
+            try { startActivity(new Intent("com.android.settings.TTS_SETTINGS")); } catch (Exception ignored) {}
+        }
+    }
+
+    void askNotify() {
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != 0)
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 3);
+    }
+}
