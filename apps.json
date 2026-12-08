@@ -183,7 +183,7 @@
     },
     {
       "id": "ruqyah",
-      "status": "soon",
+      "status": "live",
       "type": "apk",
       "icon": "icons/ruqyah.png",
       "name": {
@@ -215,7 +215,10 @@
         "shots/ruqyah-3.jpg",
         "shots/ruqyah-4.jpg"
       ],
-      "android": "7.0+"
+      "android": "7.0+",
+      "file": "apps/ruqyah/ruqyah.apk",
+      "size": "60.0 MB",
+      "sha256": "49c9d8fa42da17b437a6f61194cb8559c33bcb00395961dd8a91e48df75d6579"
     }
   ]
 }
