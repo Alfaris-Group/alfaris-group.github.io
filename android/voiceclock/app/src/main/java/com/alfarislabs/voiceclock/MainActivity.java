@@ -33,7 +33,7 @@ import java.util.Map;
 
 public class MainActivity extends Activity {
     static final int BG = 0xFF0B3F30, CARD = 0xFF12503F, CARD2 = 0xFF1A5E4B, GOLD = 0xFFF2B632, INK = 0xFFF2F6F3, MUTE = 0xFFA9C4B9, DARK = 0xFF2B1D00;
-    static final String VER = "1.0.0", URL = "https://alfaris-group.github.io/";
+    static final String VER = "1.1.0", URL = "https://alfaris-group.github.io/";
     static final Map<String, String[]> S = new HashMap<>();
 
     static void s(String k, String bn, String fr, String en) { S.put(k, new String[]{bn, fr, en}); }
@@ -71,6 +71,19 @@ public class MainActivity extends Activity {
           "Pour garder l'heure en tête pendant le travail : l'horloge annonce l'heure à l'intervalle choisi, en bengali, français ou anglais. Sans internet.",
           "Keep track of time while you work: the clock speaks the time at the interval you choose, in Bengali, French or English. No internet needed.");
         s("share", "↗  শেয়ার", "↗  Partager", "↗  Share");
+        s("mute1", "১ ঘণ্টা চুপ", "Silence 1 h", "Quiet 1 hour");
+        s("mute2", "আজ আর না", "Plus aujourd'hui", "Not today");
+        s("muted", "চুপ আছে, আবার বলবে:", "En pause jusqu'à", "Paused until");
+        s("unmute", "আবার চালু", "Reprendre", "Resume");
+        s("vol", "কণ্ঠের জোর", "Volume de la voix", "Voice volume");
+        s("v0", "আস্তে", "Faible", "Low");
+        s("v1", "মাঝারি", "Moyen", "Medium");
+        s("v2", "পুরো", "Fort", "Full");
+        s("spd", "বলার গতি", "Vitesse", "Speed");
+        s("s0", "ধীরে", "Lente", "Slow");
+        s("s1", "স্বাভাবিক", "Normale", "Normal");
+        s("s2", "দ্রুত", "Rapide", "Fast");
+        s("tile", "টিপস: নোটিফিকেশন প্যানেল টেনে ✎ চাপুন, \"এখন সময়\" বোতামটা যোগ করুন — এক চাপেই সময় শুনবেন।", "Astuce : ajoutez le bouton « Quelle heure ? » aux réglages rapides pour entendre l'heure d'un geste.", "Tip: add the \"What time\" button to Quick Settings to hear the time with one tap.");
         s("days", "কোন কোন দিন", "Jours", "Days");
         s("date", "প্রতি ঘণ্টায় সাথে বার ও তারিখও বলবে", "À chaque heure pile, dire aussi la date", "On the hour, also say the day and date");
         s("rem", "রিমাইন্ডার ও ক্যালেন্ডার", "Rappels et agenda", "Reminders & calendar");
@@ -249,6 +262,23 @@ public class MainActivity extends Activity {
             build();
         });
         button(c0, t("test"), CARD2, INK, v -> testNow());
+        if (on) {
+            if (Clock.muted(this)) {
+                Calendar mu = Calendar.getInstance(); mu.setTimeInMillis(Clock.muteUntil(this));
+                TextView mt = text("🔕  " + t("muted") + " " + when(mu.getTimeInMillis()), 14, 0xFFFFC46B, false);
+                mt.setGravity(Gravity.CENTER); mt.setPadding(0, dp(10), 0, 0); c0.addView(mt);
+                LinearLayout rm = row(c0);
+                chip(rm, t("unmute"), true, v -> { sp.edit().putLong("mute", 0).apply(); build(); });
+            } else {
+                LinearLayout rm = row(c0);
+                chip(rm, "🔕 " + t("mute1"), false, v -> { sp.edit().putLong("mute", System.currentTimeMillis() + 3600000L).apply(); build(); });
+                chip(rm, "🌙 " + t("mute2"), false, v -> {
+                    Calendar k = Calendar.getInstance(); k.add(Calendar.DAY_OF_MONTH, 1);
+                    k.set(Calendar.HOUR_OF_DAY, 0); k.set(Calendar.MINUTE, 0); k.set(Calendar.SECOND, 0);
+                    sp.edit().putLong("mute", k.getTimeInMillis()).apply(); build();
+                });
+            }
+        }
 
         // Interval
         LinearLayout c1 = card(root);
@@ -309,10 +339,19 @@ public class MainActivity extends Activity {
             c3.addView(st);
             if (!ttsHas) button(c3, t("ttsget"), GOLD, DARK, v -> installVoice());
         }
+        c3.addView(label(t("vol")));
+        final int[] vol = {sp.getInt("vol", 2)};
+        LinearLayout rv = row(c3);
+        for (int i = 0; i < 3; i++) { final int k = i; chip(rv, t("v" + i), i == vol[0], v -> { sp.edit().putInt("vol", k).apply(); build(); }); }
+        c3.addView(label(t("spd")));
+        LinearLayout rsp = row(c3);
+        for (int i = 0; i < 3; i++) { final int k = i; chip(rsp, t("s" + i), i == sp.getInt("spd", 1), v -> { sp.edit().putInt("spd", k).apply(); build(); }); }
         CheckBox ch = check(c3, t("chime"), Clock.chime(this));
         ch.setOnCheckedChangeListener((b, x) -> set("chime", x));
         CheckBox ld = check(c3, t("loud"), Clock.loud(this));
         ld.setOnCheckedChangeListener((b, x) -> set("loud", x));
+
+        if (Build.VERSION.SDK_INT >= 24) { TextView tp = text("💡 " + t("tile"), 13, MUTE, false); tp.setPadding(dp(4), dp(10), dp(4), 0); root.addView(tp); }
 
         // Reminders
         LinearLayout c4 = card(root);

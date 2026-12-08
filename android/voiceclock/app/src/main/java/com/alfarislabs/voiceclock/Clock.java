@@ -23,6 +23,10 @@ final class Clock {
     static String ui(Context c) { return sp(c).getString("ui", "bn"); }
     static boolean chime(Context c) { return sp(c).getBoolean("chime", true); }
     static boolean loud(Context c) { return sp(c).getBoolean("loud", true); }
+    static long muteUntil(Context c) { return sp(c).getLong("mute", 0); }
+    static boolean muted(Context c) { return System.currentTimeMillis() < muteUntil(c); }
+    static float volume(Context c) { int v = sp(c).getInt("vol", 2); return v == 0 ? 0.4f : v == 1 ? 0.7f : 1f; }
+    static float rate(Context c) { int v = sp(c).getInt("spd", 1); return v == 0 ? 0.8f : v == 2 ? 1.15f : 0.95f; }
     static int days(Context c) { return sp(c).getInt("days", 127); }
     static boolean sayDate(Context c) { return sp(c).getBoolean("date", false); }
     static boolean dayOk(Context c, Calendar k) { return (days(c) & (1 << (k.get(Calendar.DAY_OF_WEEK) - 1))) != 0; }

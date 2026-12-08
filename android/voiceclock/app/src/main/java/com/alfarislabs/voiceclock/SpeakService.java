@@ -125,7 +125,7 @@ public class SpeakService extends Service {
             tts.setAudioAttributes(new AudioAttributes.Builder()
                     .setUsage(loud ? AudioAttributes.USAGE_ALARM : AudioAttributes.USAGE_MEDIA)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build());
-            tts.setSpeechRate(0.95f);
+            tts.setSpeechRate(Clock.rate(this));
             tts.setOnUtteranceProgressListener(new UtteranceProgressListener() {
                 @Override public void onStart(String id) {}
                 @Override public void onDone(String id) { h.post(SpeakService.this::finish); }
@@ -133,6 +133,7 @@ public class SpeakService extends Service {
             });
             Bundle b = new Bundle();
             if (loud) b.putInt(TextToSpeech.Engine.KEY_PARAM_STREAM, AudioManager.STREAM_ALARM);
+            b.putFloat(TextToSpeech.Engine.KEY_PARAM_VOLUME, Clock.volume(this));
             tts.speak(say, TextToSpeech.QUEUE_FLUSH, b, "t");
         });
     }
