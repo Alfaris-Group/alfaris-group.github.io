@@ -8,5 +8,6 @@ public class BootReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context c, Intent intent) {
         Clock.schedule(c);
+        Reminders.scheduleAll(c);
     }
 }

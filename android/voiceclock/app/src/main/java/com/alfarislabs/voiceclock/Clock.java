@@ -23,6 +23,9 @@ final class Clock {
     static String ui(Context c) { return sp(c).getString("ui", "bn"); }
     static boolean chime(Context c) { return sp(c).getBoolean("chime", true); }
     static boolean loud(Context c) { return sp(c).getBoolean("loud", true); }
+    static int days(Context c) { return sp(c).getInt("days", 127); }
+    static boolean sayDate(Context c) { return sp(c).getBoolean("date", false); }
+    static boolean dayOk(Context c, Calendar k) { return (days(c) & (1 << (k.get(Calendar.DAY_OF_WEEK) - 1))) != 0; }
 
     /** True when minute-of-day m is inside the chosen window (from == to means all day). */
     static boolean active(Context c, int m) {
@@ -52,7 +55,7 @@ final class Clock {
         Calendar k = Calendar.getInstance();
         for (int i = 0; i < 400; i++) {
             k = next(c, k);
-            if (active(c, k.get(Calendar.HOUR_OF_DAY) * 60 + k.get(Calendar.MINUTE))) return k;
+            if (dayOk(c, k) && active(c, k.get(Calendar.HOUR_OF_DAY) * 60 + k.get(Calendar.MINUTE))) return k;
         }
         return k;
     }
@@ -114,6 +117,21 @@ final class Clock {
             return "It's " + h12 + (m == 0 ? "" : ":" + (m < 10 ? "0" : "") + m) + ap + ".";
         }
         return "এখন সময় " + bnPeriod(h) + " " + bnDigits(h12) + "টা" + (m > 0 ? " " + bnDigits(m) + " মিনিট" : "") + "।";
+    }
+
+    static final String[] BN_D = {"রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"};
+    static final String[] BN_M = {"জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"};
+    static final String[] FR_D = {"dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"};
+    static final String[] FR_M = {"janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"};
+    static final String[] EN_D = {"Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"};
+    static final String[] EN_M = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
+
+    /** "Today is Tuesday, 8 December." in the voice language. */
+    static String date(String v, Calendar k) {
+        int d = k.get(Calendar.DAY_OF_WEEK) - 1, m = k.get(Calendar.MONTH), dd = k.get(Calendar.DAY_OF_MONTH);
+        if ("fr".equals(v)) return " Nous sommes " + FR_D[d] + " " + (dd == 1 ? "1er" : String.valueOf(dd)) + " " + FR_M[m] + ".";
+        if ("en".equals(v)) return " Today is " + EN_D[d] + ", " + EN_M[m] + " " + dd + ".";
+        return " আজ " + BN_D[d] + ", " + bnDigits(dd) + " " + BN_M[m] + "।";
     }
 
     /** Clock text for the screen (12-hour with period in Bengali, 24-hour in French). */

@@ -71,6 +71,30 @@ public class MainActivity extends Activity {
           "Pour garder l'heure en tête pendant le travail : l'horloge annonce l'heure à l'intervalle choisi, en bengali, français ou anglais. Sans internet.",
           "Keep track of time while you work: the clock speaks the time at the interval you choose, in Bengali, French or English. No internet needed.");
         s("share", "↗  শেয়ার", "↗  Partager", "↗  Share");
+        s("days", "কোন কোন দিন", "Jours", "Days");
+        s("date", "প্রতি ঘণ্টায় সাথে বার ও তারিখও বলবে", "À chaque heure pile, dire aussi la date", "On the hour, also say the day and date");
+        s("rem", "রিমাইন্ডার ও ক্যালেন্ডার", "Rappels et agenda", "Reminders & calendar");
+        s("remd", "নির্দিষ্ট দিনে ও সময়ে মুখে বা অ্যালার্ম দিয়ে মনে করিয়ে দেবে", "Annonce vocale ou alarme au jour et à l'heure choisis", "A voice or alarm reminder at the day and time you choose");
+        s("none", "কোনো রিমাইন্ডার নেই", "Aucun rappel", "No reminders yet");
+        s("add", "＋  নতুন রিমাইন্ডার", "＋  Nouveau rappel", "＋  New reminder");
+        s("what", "কী মনে করাবে? (যেমন: দোকানে মাল পাঠানো)", "Quoi ? (ex. : livrer la boutique)", "What? (e.g. deliver to the shop)");
+        s("date1", "তারিখ", "Date", "Date");
+        s("time1", "সময়", "Heure", "Time");
+        s("rep", "পুনরাবৃত্তি", "Répéter", "Repeat");
+        s("r0", "একবার", "Une fois", "Once");
+        s("r1", "প্রতিদিন", "Chaque jour", "Daily");
+        s("r2", "প্রতি সপ্তাহে", "Chaque semaine", "Weekly");
+        s("r3", "প্রতি মাসে", "Chaque mois", "Monthly");
+        s("how", "কীভাবে জানাবে", "Comment", "How");
+        s("mv", "🗣 কণ্ঠে", "🗣 Voix", "🗣 Voice");
+        s("ma", "⏰ অ্যালার্ম + কণ্ঠ", "⏰ Alarme + voix", "⏰ Alarm + voice");
+        s("pre", "আগেও মনে করাবে", "Prévenir avant", "Also remind before");
+        s("p0", "না", "Non", "No");
+        s("phone", "ফোনের ক্যালেন্ডারেও যোগ করুন", "Ajouter aussi à l'agenda du téléphone", "Also add to the phone's calendar");
+        s("save", "সেভ করুন", "Enregistrer", "Save");
+        s("del", "মুছে ফেলবেন?", "Supprimer ?", "Delete?");
+        s("past", "সময় পেরিয়ে গেছে — ভবিষ্যতের সময় দিন", "Heure passée — choisissez une heure future", "That time has passed — pick a future time");
+        s("yes", "হ্যাঁ", "Oui", "Yes");
     }
 
     SharedPreferences sp;
@@ -90,6 +114,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle b) {
         super.onCreate(b);
         sp = Clock.sp(this);
+        Reminders.scheduleAll(this);
         build();
         checkVoice();
     }
@@ -254,6 +279,20 @@ public class MainActivity extends Activity {
             build();
         });
         if (!allDay) c2.addView(text(t("quiet"), 13, MUTE, false));
+        TextView dl = text(t("days"), 14, MUTE, false); dl.setPadding(0, dp(10), 0, dp(2)); c2.addView(dl);
+        LinearLayout r6 = row(c2);
+        String[][] dn = {{"র", "সো", "ম", "বু", "বৃ", "শু", "শ"}, {"D", "L", "M", "M", "J", "V", "S"}, {"S", "M", "T", "W", "T", "F", "S"}};
+        int days = Clock.days(this);
+        for (int i = 0; i < 7; i++) {
+            final int bit = 1 << i;
+            TextView d = chip(r6, dn[li()][i], (days & bit) != 0, v -> {
+                int nd = Clock.days(this) ^ bit;
+                if (nd != 0) { set("days", nd); build(); }
+            });
+            d.setPadding(0, dp(9), 0, dp(9));
+        }
+        CheckBox dt = check(c2, t("date"), Clock.sayDate(this));
+        dt.setOnCheckedChangeListener((b, x) -> set("date", x));
 
         // Voice language
         LinearLayout c3 = card(root);
@@ -274,6 +313,34 @@ public class MainActivity extends Activity {
         ch.setOnCheckedChangeListener((b, x) -> set("chime", x));
         CheckBox ld = check(c3, t("loud"), Clock.loud(this));
         ld.setOnCheckedChangeListener((b, x) -> set("loud", x));
+
+        // Reminders
+        LinearLayout c4 = card(root);
+        c4.addView(text("🔔  " + t("rem"), 17, INK, true));
+        c4.addView(text(t("remd"), 13, MUTE, false));
+        java.util.List<Reminders.R> rs = Reminders.all(this);
+        if (rs.isEmpty()) { TextView e = text(t("none"), 14, MUTE, false); e.setPadding(0, dp(10), 0, 0); c4.addView(e); }
+        for (final Reminders.R r : rs) {
+            LinearLayout it = new LinearLayout(this);
+            it.setOrientation(LinearLayout.HORIZONTAL);
+            it.setGravity(Gravity.CENTER_VERTICAL);
+            it.setBackground(round(CARD2, 14));
+            it.setPadding(dp(12), dp(10), dp(6), dp(10));
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2); lp.topMargin = dp(8);
+            c4.addView(it, lp);
+            LinearLayout tx = new LinearLayout(this); tx.setOrientation(LinearLayout.VERTICAL);
+            it.addView(tx, new LinearLayout.LayoutParams(0, -2, 1));
+            tx.addView(text((r.alarm ? "⏰ " : "🗣 ") + r.title, 16, INK, true));
+            String rep = r.rep == 0 ? "" : " · " + t("r" + r.rep);
+            tx.addView(text(when(r.t) + rep, 13, GOLD, false));
+            TextView x = text("✕", 20, MUTE, true);
+            x.setPadding(dp(14), dp(6), dp(10), dp(6));
+            x.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle(t("del")).setMessage(r.title)
+                    .setPositiveButton(t("yes"), (d, w) -> { Reminders.remove(this, r.id); build(); })
+                    .setNegativeButton(t("cancel"), null).show());
+            it.addView(x);
+        }
+        button(c4, t("add"), GOLD, DARK, v -> addReminder());
 
         // Battery
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
@@ -339,6 +406,92 @@ public class MainActivity extends Activity {
             Calendar k = Clock.nextSpoken(this);
             nextTv.setText(t("next") + " " + Clock.display(Clock.ui(this), k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE)));
         } else nextTv.setText("");
+    }
+
+    String when(long ms) {
+        Calendar k = Calendar.getInstance(); k.setTimeInMillis(ms);
+        int i = li();
+        int d = k.get(Calendar.DAY_OF_WEEK) - 1, m = k.get(Calendar.MONTH), dd = k.get(Calendar.DAY_OF_MONTH);
+        String day = i == 0 ? Clock.BN_D[d] + ", " + Clock.bnDigits(dd) + " " + Clock.BN_M[m]
+                : i == 1 ? Clock.FR_D[d] + " " + dd + " " + Clock.FR_M[m] : Clock.EN_D[d] + ", " + Clock.EN_M[m] + " " + dd;
+        return day + " · " + Clock.display(Clock.ui(this), k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE));
+    }
+
+    int pick(LinearLayout row, String[] labels, int sel, int[] holder) {
+        row.removeAllViews();
+        for (int i = 0; i < labels.length; i++) {
+            final int k = i;
+            TextView c = chip(row, labels[i], i == sel, v -> { holder[0] = k; pick(row, labels, k, holder); });
+            c.setTextSize(13.5f);
+            c.setPadding(dp(4), dp(9), dp(4), dp(9));
+        }
+        return sel;
+    }
+
+    void addReminder() {
+        final Calendar k = Calendar.getInstance();
+        k.add(Calendar.HOUR_OF_DAY, 1); k.set(Calendar.MINUTE, 0); k.set(Calendar.SECOND, 0); k.set(Calendar.MILLISECOND, 0);
+        LinearLayout f = new LinearLayout(this);
+        f.setOrientation(LinearLayout.VERTICAL);
+        f.setPadding(dp(18), dp(8), dp(18), dp(4));
+        f.setBackgroundColor(CARD);
+        ScrollView sv = new ScrollView(this); sv.addView(f);
+        final EditText ti = new EditText(this);
+        ti.setHint(t("what")); ti.setTextColor(INK); ti.setHintTextColor(MUTE); ti.setSingleLine(false);
+        f.addView(ti);
+        LinearLayout dr = row(f);
+        final TextView[] db = new TextView[2];
+        db[0] = chip(dr, "", false, null);
+        db[1] = chip(dr, "", false, null);
+        final Runnable showDT = () -> {
+            db[0].setText("📅 " + when(k.getTimeInMillis()).split(" · ")[0]);
+            db[1].setText("🕒 " + Clock.display(Clock.ui(this), k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE)));
+        };
+        showDT.run();
+        db[0].setOnClickListener(v -> new android.app.DatePickerDialog(this, (dp_, y, mo, d) -> { k.set(y, mo, d); showDT.run(); },
+                k.get(Calendar.YEAR), k.get(Calendar.MONTH), k.get(Calendar.DAY_OF_MONTH)).show());
+        db[1].setOnClickListener(v -> new TimePickerDialog(this, (tp, hh, mm) -> { k.set(Calendar.HOUR_OF_DAY, hh); k.set(Calendar.MINUTE, mm); showDT.run(); },
+                k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE), "fr".equals(Clock.ui(this))).show());
+        f.addView(label(t("rep")));
+        final int[] rep = {0}; pick(row(f), new String[]{t("r0"), t("r1"), t("r2"), t("r3")}, 0, rep);
+        f.addView(label(t("how")));
+        final int[] mode = {0}; pick(row(f), new String[]{t("mv"), t("ma")}, 0, mode);
+        f.addView(label(t("pre")));
+        final int[] pre = {0}; final int[] preM = {0, 5, 10, 15, 30};
+        pick(row(f), new String[]{t("p0"), num(5) + " " + t("min"), num(10) + " " + t("min"), num(15) + " " + t("min"), num(30) + " " + t("min")}, 0, pre);
+        final CheckBox ph = check(f, t("phone"), false);
+        final AlertDialog dlg = new AlertDialog.Builder(this).setTitle(t("add").replace("＋", "").trim()).setView(sv)
+                .setPositiveButton(t("save"), null).setNegativeButton(t("cancel"), null).create();
+        dlg.setOnShowListener(d -> dlg.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
+            String title = ti.getText().toString().trim();
+            if (title.isEmpty()) { ti.requestFocus(); return; }
+            if (rep[0] == 0 && k.getTimeInMillis() <= System.currentTimeMillis()) {
+                android.widget.Toast.makeText(this, t("past"), android.widget.Toast.LENGTH_LONG).show(); return;
+            }
+            Reminders.R r = new Reminders.R();
+            r.title = title; r.t = k.getTimeInMillis(); r.rep = rep[0]; r.alarm = mode[0] == 1; r.pre = preM[pre[0]];
+            Reminders.add(this, r);
+            Reminders.rollForward(this);
+            Reminders.scheduleAll(this);
+            askNotify();
+            if (ph.isChecked()) addToPhoneCalendar(r);
+            dlg.dismiss();
+            build();
+        }));
+        dlg.show();
+    }
+
+    TextView label(String s) { TextView v = text(s, 14, MUTE, false); v.setPadding(0, dp(12), 0, dp(2)); return v; }
+
+    void addToPhoneCalendar(Reminders.R r) {
+        try {
+            Intent i = new Intent(Intent.ACTION_INSERT).setData(android.provider.CalendarContract.Events.CONTENT_URI)
+                    .putExtra(android.provider.CalendarContract.EXTRA_EVENT_BEGIN_TIME, r.t)
+                    .putExtra(android.provider.CalendarContract.EXTRA_EVENT_END_TIME, r.t + 30 * 60000L)
+                    .putExtra(android.provider.CalendarContract.Events.TITLE, r.title);
+            if (r.rep > 0) i.putExtra(android.provider.CalendarContract.Events.RRULE, r.rep == 1 ? "FREQ=DAILY" : r.rep == 2 ? "FREQ=WEEKLY" : "FREQ=MONTHLY");
+            startActivity(i);
+        } catch (Exception ignored) {}
     }
 
     void askMinutes() {

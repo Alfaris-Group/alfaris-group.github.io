@@ -16,7 +16,7 @@ public class TickReceiver extends BroadcastReceiver {
         // The alarm can arrive a few seconds early or late; round to the nearest minute.
         if (now.get(Calendar.SECOND) >= 30) now.add(Calendar.MINUTE, 1);
         int m = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
-        if (!Clock.active(c, m)) return;
+        if (!Clock.active(c, m) || !Clock.dayOk(c, now)) return;
         Intent s = new Intent(c, SpeakService.class)
                 .putExtra("h", now.get(Calendar.HOUR_OF_DAY))
                 .putExtra("m", now.get(Calendar.MINUTE));
