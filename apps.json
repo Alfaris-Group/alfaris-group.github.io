@@ -187,17 +187,20 @@
         "fr": "Versets et invocations du Coran et des hadiths authentiques — mauvais œil, djinns, magie, maladie, enfants, matin et soir, sommeil, maison. Récitation de Mishary Alafasy, lecture continue, compteur et suivi quotidien — fonctionne hors ligne (interface en bengali et anglais).",
         "en": "Verses and duas from the Quran and authentic hadith — for the evil eye, jinn, magic, illness, children, morning/evening, sleep and home. Mishary Alafasy recitation, play-all, counters and a daily tracker — works offline."
       },
-      "version": "1.1.0",
-      "date": "2026-12-08",
+      "version": "1.2.0",
+      "date": "2026-12-09",
       "changes": {
         "bn": [
-          "নতুন \"অ্যাপ সম্পর্কে\" পাতা: Alfaris Labs, প্রতিষ্ঠাতা, সূত্র ও শেয়ার বাটন"
+          "নতুন \"কুরআন তেলাওয়াত\" সেকশন: ১১৪ সূরা, আরবি লেখা, বাংলা অর্থসহ মিশারি আল-আফাসির তেলাওয়াত (শুনতে ইন্টারনেট লাগবে)",
+          "\"অ্যাপ সম্পর্কে\" পাতায় নতুন ভার্সন ডাউনলোডের বাটন"
         ],
         "fr": [
-          "Nouvelle page « À propos » : Alfaris Labs, fondateur, sources et bouton de partage"
+          "Nouvelle section « Récitation du Coran » : 114 sourates, texte arabe, traduction bengali et récitation de Mishary Alafasy (internet requis pour l'audio)",
+          "Bouton de téléchargement de la dernière version dans « À propos »"
         ],
         "en": [
-          "New \"About\" page: Alfaris Labs, founder, sources and a share button"
+          "New \"Quran Recitation\" section: all 114 surahs with Arabic text, Bengali meaning and Mishary Alafasy recitation (internet needed to play audio)",
+          "Download-latest-version button on the About page"
         ]
       },
       "screens": [
