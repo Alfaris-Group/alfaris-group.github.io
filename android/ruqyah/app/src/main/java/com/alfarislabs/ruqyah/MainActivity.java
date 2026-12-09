@@ -19,6 +19,7 @@ public class MainActivity extends Activity {
     static final String HOST = "appassets.androidplatform.net";
     static final String START = "https://" + HOST + "/assets/www/index.html";
     WebView web;
+    BnSpeech speech;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -30,6 +31,8 @@ public class MainActivity extends Activity {
                 .build();
 
         web = new WebView(this);
+        speech = new BnSpeech(this, web);
+        web.addJavascriptInterface(speech, "AndroidTTS");
         web.setBackgroundColor(Color.parseColor("#0E1916"));
         setContentView(web);
 
@@ -64,6 +67,12 @@ public class MainActivity extends Activity {
 
         if (savedInstanceState != null) web.restoreState(savedInstanceState);
         else web.loadUrl(START);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (speech != null) speech.shutdown();
+        super.onDestroy();
     }
 
     @Override
