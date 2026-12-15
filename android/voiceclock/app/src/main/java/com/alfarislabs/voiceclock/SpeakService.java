@@ -68,6 +68,10 @@ public class SpeakService extends Service {
             text = rem != null ? Reminders.say(v, rem, pre) : "";
             goForeground(rem != null ? (pre ? "⏳ " : "🔔 ") + rem.title : null, alarm);
             if (rem != null && !pre && rem.rep == 0) Reminders.remove(this, remId);
+        } else if (intent != null && intent.getStringExtra("pray") != null) {
+            goForeground(null, false);
+            if (inCall(this)) { finish(); return START_NOT_STICKY; }
+            text = intent.getStringExtra("pray");
         } else {
             goForeground(null, false);
             if (inCall(this)) { finish(); return START_NOT_STICKY; }

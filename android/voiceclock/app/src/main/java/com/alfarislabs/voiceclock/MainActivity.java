@@ -33,7 +33,7 @@ import java.util.Map;
 
 public class MainActivity extends Activity {
     static final int BG = 0xFF0B3F30, CARD = 0xFF12503F, CARD2 = 0xFF1A5E4B, GOLD = 0xFFF2B632, INK = 0xFFF2F6F3, MUTE = 0xFFA9C4B9, DARK = 0xFF2B1D00;
-    static final String VER = "1.2.0", URL = "https://alfaris-group.github.io/";
+    static final String VER = "1.3.0", URL = "https://alfaris-group.github.io/";
     static final Map<String, String[]> S = new HashMap<>();
 
     static void s(String k, String bn, String fr, String en) { S.put(k, new String[]{bn, fr, en}); }
@@ -119,7 +119,39 @@ public class MainActivity extends Activity {
         s("del", "মুছে ফেলবেন?", "Supprimer ?", "Delete?");
         s("past", "সময় পেরিয়ে গেছে — ভবিষ্যতের সময় দিন", "Heure passée — choisissez une heure future", "That time has passed — pick a future time");
         s("yes", "হ্যাঁ", "Oui", "Yes");
+        s("pray", "নামাজের ওয়াক্ত", "Heures de prière", "Prayer times");
+        s("prayd", "ওয়াক্ত শুরু হলে আর শেষ হওয়ার আগে মুখে জানিয়ে দেবে। ইন্টারনেট লাগে না।", "Annonce vocale au début de chaque prière et avant sa fin. Sans internet.", "Voice alerts when each prayer starts and before it ends. No internet needed.");
+        s("pon", "নামাজের রিমাইন্ডার চালু — ছুঁয়ে বন্ধ করুন", "Rappels de prière activés — touchez pour arrêter", "Prayer alerts on — tap to turn off");
+        s("poff", "নামাজের রিমাইন্ডার বন্ধ — ছুঁয়ে চালু করুন", "Rappels de prière désactivés — touchez pour activer", "Prayer alerts off — tap to turn on");
+        s("pnow", "এখন চলছে:", "En cours :", "Now:");
+        s("pleft", "বাকি", "reste", "left");
+        s("pnext", "পরের ওয়াক্ত:", "Prochaine prière :", "Next prayer:");
+        s("pwhich", "কোন কোন ওয়াক্তে জানাবে", "Quelles prières", "Which prayers");
+        s("padhan", "ওয়াক্ত শুরুর আজানের সময় জানাবে (কতক্ষণ ওয়াক্ত আছে সহ)", "Annoncer le début de la prière (avec le temps restant)", "Announce when the prayer starts (with the time it lasts)");
+        s("ppre", "শুরুর আগে জানাবে (কত মিনিট আগে)", "Prévenir avant le début (minutes)", "Warn before it starts (minutes)");
+        s("pcp", "ওয়াক্ত শেষ হওয়ার কত মিনিট আগে জানাবে (একাধিক বাছতে পারো)", "Combien de minutes avant la fin (plusieurs choix)", "Minutes left to warn at (pick several)");
+        s("prep", "ওয়াক্ত চলাকালে প্রতি কত মিনিট পর পর বাকি সময় জানাবে", "Pendant la prière, rappeler le temps restant toutes les (min)", "During the prayer, say the time left every (min)");
+        s("poffs", "বন্ধ", "Non", "Off");
+        s("pmeth", "সময় হিসাবের পদ্ধতি", "Méthode de calcul", "Calculation method");
+        s("pm0", "করাচি", "Karachi", "Karachi");
+        s("pm1", "মুসলিম ওয়ার্ল্ড লীগ", "Ligue islamique mondiale", "Muslim World League");
+        s("pm2", "মিসরীয়", "Égyptienne", "Egyptian");
+        s("pm3", "উম্মুল কুরা", "Oumm al-Qora", "Umm al-Qura");
+        s("pasr", "আসরের পদ্ধতি", "Méthode pour l'Asr", "Asr method");
+        s("pa1", "হানাফি", "Hanafite", "Hanafi");
+        s("pa0", "শাফেয়ি/অন্যান্য", "Chaféite/autres", "Shafi'i/others");
+        s("ploc", "জায়গা", "Lieu", "Location");
+        s("plocd", "বুয়াকে (ডিফল্ট)", "Bouaké (par défaut)", "Bouaké (default)");
+        s("plocg", "ফোনের জায়গা", "Position du téléphone", "Phone location");
+        s("plocb", "📍  আমার এখনকার জায়গা ব্যবহার করুন", "📍  Utiliser ma position", "📍  Use my current location");
+        s("plocr", "বুয়াকে-তে ফিরে যান", "Revenir à Bouaké", "Back to Bouaké");
+        s("plocok", "জায়গা ঠিক হয়েছে", "Position enregistrée", "Location saved");
+        s("plocno", "জায়গা পাওয়া যায়নি — ফোনের লোকেশন চালু করে আবার চেষ্টা করুন", "Position introuvable — activez la localisation et réessayez", "No location found — turn on phone location and try again");
+        s("ptest", "▶  নামাজের ঘোষণা শুনুন", "▶  Écouter une annonce", "▶  Hear a prayer alert");
+        s("pnote", "ওয়াক্ত শেষ হয়ে গেলে আর কিছু জানাবে না। ফজরের ওয়াক্ত সূর্যোদয় পর্যন্ত। সময় একটু এদিক-ওদিক হতে পারে, তাই মসজিদের সময়ের সাথে মিলিয়ে নিও।", "Plus aucune annonce une fois la prière passée. Le Fajr dure jusqu'au lever du soleil. Les heures peuvent différer un peu : comparez avec votre mosquée.", "Nothing is announced once a prayer time has passed. Fajr lasts until sunrise. Times can differ slightly, so compare with your mosque.");
     }
+
+    TextView prayTv;
 
     SharedPreferences sp;
     TextToSpeech tts;
@@ -139,11 +171,12 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         sp = Clock.sp(this);
         Reminders.scheduleAll(this);
+        Prayer.schedule(this);
         build();
         checkVoice();
     }
 
-    @Override protected void onResume() { super.onResume(); h.post(tick); if (Clock.on(this)) Clock.schedule(this); }
+    @Override protected void onResume() { super.onResume(); h.post(tick); if (Clock.on(this)) Clock.schedule(this); Prayer.schedule(this); }
     @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
     @Override protected void onDestroy() { if (tts != null) tts.shutdown(); super.onDestroy(); }
 
@@ -371,6 +404,8 @@ public class MainActivity extends Activity {
 
         if (Build.VERSION.SDK_INT >= 24) { TextView tp = text("💡 " + t("tile"), 13, MUTE, false); tp.setPadding(dp(4), dp(10), dp(4), 0); root.addView(tp); }
 
+        prayerCard(root);
+
         // Reminders
         LinearLayout c4 = card(root);
         c4.addView(text("🔔  " + t("rem"), 17, INK, true));
@@ -473,6 +508,159 @@ public class MainActivity extends Activity {
             Calendar k = Clock.nextSpoken(this);
             nextTv.setText(t("next") + " " + Clock.display(Clock.ui(this), k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE)));
         } else nextTv.setText("");
+        updatePray();
+    }
+
+    String hmMs(long ms) {
+        Calendar k = Calendar.getInstance(); k.setTimeInMillis(ms);
+        return hm(k.get(Calendar.HOUR_OF_DAY) * 60 + k.get(Calendar.MINUTE));
+    }
+
+    void updatePray() {
+        if (prayTv == null) return;
+        String ui = Clock.ui(this);
+        String[] pn = Prayer.names(ui);
+        long now = System.currentTimeMillis();
+        long[] cur = Prayer.current(this);
+        if (cur != null) {
+            int left = (int) ((cur[2] - now + 59999) / 60000);
+            prayTv.setText("🕌 " + t("pnow") + " " + pn[(int) cur[0]] + " · " + Prayer.dur(ui, left) + " " + t("pleft"));
+        } else {
+            long[] up = Prayer.upcoming(this);
+            prayTv.setText(up == null ? "" : "🕌 " + t("pnext") + " " + pn[(int) up[0]] + " · " + hmMs(up[1]));
+        }
+    }
+
+    void pset(String k, int v) { sp.edit().putInt(k, v).apply(); Prayer.schedule(this); build(); }
+
+    void prayerCard(LinearLayout root) {
+        String ui = Clock.ui(this);
+        String[] pn = Prayer.names(ui);
+        LinearLayout c = card(root);
+        c.addView(text("🕌  " + t("pray"), 17, INK, true));
+        c.addView(text(t("prayd"), 13, MUTE, false));
+        final boolean pon = Prayer.on(this);
+        button(c, pon ? t("pon") : t("poff"), pon ? GOLD : CARD2, pon ? DARK : INK, v -> {
+            boolean n = !Prayer.on(this);
+            sp.edit().putBoolean("pr_on", n).apply();
+            Prayer.schedule(this);
+            if (n) askNotify();
+            build();
+        });
+        prayTv = text("", 14.5f, 0xFF8EE0B8, true);
+        prayTv.setPadding(0, dp(10), 0, 0);
+        c.addView(prayTv);
+
+        // Today's times: start - end
+        Calendar today = Calendar.getInstance();
+        StringBuilder sb = new StringBuilder();
+        for (int p = 0; p < 5; p++) {
+            long[] w = Prayer.window(this, today, p);
+            if (p > 0) sb.append("\n");
+            sb.append(pn[p]).append("   ").append(hmMs(w[0])).append("  →  ").append(hmMs(w[1]));
+        }
+        TextView tl = text(sb.toString(), 14, INK, false);
+        tl.setLineSpacing(0, 1.35f);
+        tl.setPadding(0, dp(8), 0, 0);
+        c.addView(tl);
+        if (!pon) { updatePray(); return; }
+
+        c.addView(label(t("pwhich")));
+        LinearLayout rw = row(c);
+        for (int p = 0; p < 5; p++) {
+            final int bit = 1 << p;
+            TextView ch = chip(rw, pn[p], Prayer.enabled(this, p), v -> pset("pr_mask", Prayer.mask(this) ^ bit));
+            ch.setTextSize(13);
+            ch.setPadding(0, dp(9), 0, dp(9));
+        }
+        CheckBox ad = check(c, t("padhan"), Prayer.adhan(this));
+        ad.setOnCheckedChangeListener((b, x) -> { sp.edit().putBoolean("pr_adhan", x).apply(); Prayer.schedule(this); });
+
+        c.addView(label(t("ppre")));
+        LinearLayout rp = row(c);
+        for (final int m : Prayer.PRE) chip(rp, m == 0 ? t("p0") : num(m), Prayer.pre(this) == m, v -> pset("pr_pre", m));
+
+        c.addView(label(t("pcp")));
+        LinearLayout rc1 = row(c), rc2 = row(c);
+        for (int i = 0; i < Prayer.CP.length; i++) {
+            final int bit = 1 << i;
+            chip(i < 4 ? rc1 : rc2, num(Prayer.CP[i]), (Prayer.cpMask(this) & bit) != 0, v -> pset("pr_cp", Prayer.cpMask(this) ^ bit));
+        }
+
+        c.addView(label(t("prep")));
+        LinearLayout rr = row(c);
+        for (final int m : Prayer.REP) chip(rr, m == 0 ? t("poffs") : num(m), Prayer.rep(this) == m, v -> pset("pr_rep", m));
+
+        c.addView(label(t("pmeth")));
+        LinearLayout rm1 = row(c), rm2 = row(c);
+        for (int i = 0; i < 4; i++) { final int k = i; chip(i < 2 ? rm1 : rm2, t("pm" + i), Prayer.method(this) == i, v -> pset("pr_m", k)); }
+        c.addView(label(t("pasr")));
+        LinearLayout ra = row(c);
+        chip(ra, t("pa1"), Prayer.hanafi(this), v -> { sp.edit().putBoolean("pr_h", true).apply(); Prayer.schedule(this); build(); });
+        chip(ra, t("pa0"), !Prayer.hanafi(this), v -> { sp.edit().putBoolean("pr_h", false).apply(); Prayer.schedule(this); build(); });
+
+        c.addView(label(t("ploc") + ": " + (Prayer.gps(this) ? t("plocg") : t("plocd"))
+                + String.format(java.util.Locale.US, " (%.2f, %.2f)", Prayer.lat(this), Prayer.lng(this))));
+        button(c, t("plocb"), CARD2, INK, v -> useLocation());
+        if (Prayer.gps(this)) button(c, t("plocr"), CARD2, INK, v -> {
+            sp.edit().putBoolean("pr_gps", false).putFloat("pr_lat", (float) Prayer.BOUAKE_LAT).putFloat("pr_lng", (float) Prayer.BOUAKE_LNG).apply();
+            Prayer.schedule(this); build();
+        });
+        button(c, t("ptest"), CARD2, INK, v -> testPrayer());
+        TextView nt = text(t("pnote"), 12.5f, MUTE, false);
+        nt.setPadding(0, dp(10), 0, 0);
+        c.addView(nt);
+        updatePray();
+    }
+
+    void testPrayer() {
+        String v = Clock.voice(this);
+        long now = System.currentTimeMillis();
+        long[] cur = Prayer.current(this);
+        String say;
+        if (cur != null) say = Prayer.say(v, 1, (int) cur[0], (int) Math.max(1, (cur[2] - now + 30000) / 60000));
+        else {
+            long[] up = Prayer.upcoming(this);
+            say = up == null ? "" : Prayer.say(v, 0, (int) up[0], (int) Math.max(1, (up[1] - now + 30000) / 60000));
+        }
+        if (say.isEmpty()) return;
+        Intent s = new Intent(this, SpeakService.class).putExtra("pray", say);
+        try {
+            if (Build.VERSION.SDK_INT >= 26) startForegroundService(s); else startService(s);
+        } catch (Exception ignored) {}
+    }
+
+    void useLocation() {
+        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission("android.permission.ACCESS_COARSE_LOCATION") != 0) {
+            requestPermissions(new String[]{"android.permission.ACCESS_COARSE_LOCATION"}, 5);
+            return;
+        }
+        fetchLocation();
+    }
+
+    void fetchLocation() {
+        android.location.Location best = null;
+        try {
+            android.location.LocationManager lm = (android.location.LocationManager) getSystemService(LOCATION_SERVICE);
+            if (lm != null) for (String pv : lm.getProviders(true)) {
+                android.location.Location l = lm.getLastKnownLocation(pv);
+                if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
+            }
+        } catch (Exception ignored) {}
+        if (best == null) {
+            android.widget.Toast.makeText(this, t("plocno"), android.widget.Toast.LENGTH_LONG).show();
+            return;
+        }
+        sp.edit().putBoolean("pr_gps", true).putFloat("pr_lat", (float) best.getLatitude()).putFloat("pr_lng", (float) best.getLongitude()).apply();
+        Prayer.schedule(this);
+        android.widget.Toast.makeText(this, t("plocok"), android.widget.Toast.LENGTH_SHORT).show();
+        build();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
+        super.onRequestPermissionsResult(req, perms, res);
+        if (req == 5 && res.length > 0 && res[0] == 0) fetchLocation();
     }
 
     String when(long ms) {

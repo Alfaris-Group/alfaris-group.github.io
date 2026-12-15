@@ -9,5 +9,6 @@ public class BootReceiver extends BroadcastReceiver {
     public void onReceive(Context c, Intent intent) {
         Clock.schedule(c);
         Reminders.scheduleAll(c);
+        Prayer.schedule(c);
     }
 }
