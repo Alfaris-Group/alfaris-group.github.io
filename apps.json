@@ -16,24 +16,24 @@
         "fr": "Heures de prière, adhan, qibla, Coran, sîra, hadiths et apprentissage de la prière – tout en une seule application, même hors ligne.",
         "en": "Prayer times, adhan, qibla, Quran, seerah, hadith and learning salah – all in one app, works offline."
       },
-      "version": "3.7",
-      "date": "2026-11-28",
+      "version": "3.8",
+      "date": "2026-12-23",
       "file": "apps/noor/noor.apk",
       "size": "2.8 MB",
-      "sha256": "899445de55711b9c12937bd059c9c352a89411a76d3b00457ba3cdd3f6f19e1a",
+      "sha256": "e069eb6d12ad42c66a55b744c7f7595297c42a87a9bcd7ec9d6783d64df6fc4f",
       "android": "6.0+",
       "changes": {
         "bn": [
-          "নবী, সাহাবী, আলেম ও নারী সাহাবীদের জীবনী ফরাসি ও ইংরেজিতে",
-          "সীরাত, কুইজ ও সব জ্ঞানভান্ডার এখন তিন ভাষায়"
+          "কুরআন তেলাওয়াত এখন স্ক্রিন বন্ধ থাকলেও চলতে থাকে",
+          "নোটিফিকেশন থেকে তেলাওয়াত বন্ধ করা যায়"
         ],
         "fr": [
-          "Biographies des prophètes, compagnons, savants et femmes illustres en français et anglais",
-          "Sîra, quiz et tout le contenu de savoir désormais en trois langues"
+          "La récitation du Coran continue même écran éteint",
+          "Arrêt de la récitation depuis la notification"
         ],
         "en": [
-          "Biographies of prophets, Companions, scholars and notable women in French and English",
-          "Seerah, quiz and all knowledge content now in three languages"
+          "Quran recitation keeps playing with the screen off",
+          "Stop the recitation from the notification"
         ]
       },
       "screens": [
