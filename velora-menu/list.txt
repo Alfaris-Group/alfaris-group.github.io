@@ -1,0 +1,15 @@
+velora-menu/biscuit-rond.jpg
+velora-menu/burger.jpg
+velora-menu/croquettes.jpg
+velora-menu/donut.jpg
+velora-menu/gateau-carre.jpg
+velora-menu/gateau-coeur.jpg
+velora-menu/gateau-rond.jpg
+velora-menu/hot-dog.jpg
+velora-menu/pain-tresse.jpg
+velora-menu/roule-feuillete.jpg
+velora-menu/sable-arabesque.jpg
+velora-menu/sable-carre.jpg
+velora-menu/sable-croquant.jpg
+velora-menu/sable-graines.jpg
+velora-menu/sable-quadrille.jpg
