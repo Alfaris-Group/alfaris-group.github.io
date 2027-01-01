@@ -226,23 +226,17 @@
         "fr": "Annonce l'heure à voix haute toutes les 15 min, 30 min ou à l'intervalle choisi — en bengali, français ou anglais. Plage horaire silencieuse, choix des jours et rappels par voix ou alarme et alertes de prière. Sans internet.",
         "en": "Speaks the time every 15 minutes, half hour or any interval you choose — in Bengali, French or English. Quiet hours, chosen days, voice or alarm reminders, and prayer-time alerts. No internet needed."
       },
-      "version": "1.3.0",
-      "date": "2026-12-15",
+      "version": "1.3.1",
+      "date": "2027-01-01",
       "changes": {
         "bn": [
-          "নামাজের ওয়াক্তের রিমাইন্ডার: ওয়াক্ত শুরুর আজানের সময় আর কতক্ষণ ওয়াক্ত আছে মুখে জানায়",
-          "ওয়াক্ত শেষ হওয়ার ৬০, ৪০, ৩০, ২০, ১৫, ১০ বা ৫ মিনিট আগে \"আর মাত্র এত মিনিট বাকি\" বলে, চাইলে ১৫/২০/৩০/৬০ মিনিট পর পরও",
-          "চালু বা বন্ধ করা যায়, ওয়াক্ত শেষ হলে আর কিছু বলে না, ইন্টারনেট লাগে না"
+          "ওপরের ভাষার বোতাম চাপলে এখন লেখার সাথে কথার ভাষাও বদলায়"
         ],
         "fr": [
-          "Rappels de prière : annonce le début de chaque prière et le temps qu'il reste",
-          "Alertes « plus que N minutes » avant la fin (60, 40, 30, 20, 15, 10, 5), ou toutes les 15/20/30/60 min",
-          "Activables ou désactivables, silence une fois la prière passée, sans internet"
+          "Le bouton de langue en haut change maintenant aussi la langue de la voix"
         ],
         "en": [
-          "Prayer-time alerts: announces when each prayer starts and how long it lasts",
-          "\"Only N minutes left\" alerts before it ends (60, 40, 30, 20, 15, 10, 5), or every 15/20/30/60 min",
-          "Can be turned on or off, silent once the prayer time has passed, no internet needed"
+          "The language button at the top now changes the spoken language too"
         ]
       },
       "file": "apps/voiceclock/voiceclock.apk",

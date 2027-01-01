@@ -283,7 +283,8 @@ public class MainActivity extends Activity {
             TextView c = text(uil[i], 14, u.equals(Clock.ui(this)) ? DARK : INK, true);
             c.setPadding(dp(10), dp(6), dp(10), dp(6));
             c.setBackground(round(u.equals(Clock.ui(this)) ? GOLD : CARD2, 12));
-            c.setOnClickListener(v -> { set("ui", u); build(); });
+            // One tap changes both the screen text and the spoken language.
+            c.setOnClickListener(v -> { set("ui", u); set("voice", u); build(); checkVoice(); });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
             lp.leftMargin = dp(6);
             hd.addView(c, lp);
