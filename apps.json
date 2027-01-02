@@ -226,26 +226,20 @@
         "fr": "Dit à voix haute l'heure, les prières, les rappels et les notifications des applications choisies, en bengali, français ou anglais. L'application n'utilise pas internet.",
         "en": "Speaks the time, prayers, reminders and notifications from the apps you choose, in Bengali, French or English. The app itself uses no internet."
       },
-      "version": "1.4.0",
+      "version": "1.4.1",
       "date": "2027-01-02",
       "changes": {
         "bn": [
-          "নতুন নাম: আলফারিস ভয়েস",
-          "বাছাই করা অ্যাপের নোটিফিকেশন পড়ে শোনায়, না দেখা পর্যন্ত বিরতিতে আবার",
-          "রাতের নীরব সময়, জরুরি নাম, ঝাঁকিয়ে থামানো, ব্যাটারি সতর্কতা",
-          "নতুন চেহারা: কাঁটার ঘড়ি ও আলাদা ট্যাব"
+          "এখন শুধু কে পাঠিয়েছে বলে, ভেতরের লেখা চাইলে চালু করা যায়",
+          "লম্বা নম্বর, রিচার্জ টোকেন আর ব্যালেন্স মুখে বলে না"
         ],
         "fr": [
-          "Nouveau nom : Alfaris Voice",
-          "Lecture des notifications des applications choisies, répétée tant que non lues",
-          "Silence la nuit, noms importants, secouer pour arrêter, alertes batterie",
-          "Nouvel écran : horloge à aiguilles et onglets"
+          "Seul l'expéditeur est annoncé ; la lecture du texte reste possible",
+          "Les longs numéros, jetons de recharge et soldes ne sont plus lus"
         ],
         "en": [
-          "New name: Alfaris Voice",
-          "Reads notifications from chosen apps, repeating until seen",
-          "Night silence, important names, shake to stop, battery alerts",
-          "New look: analog clock and tabs"
+          "Only the sender is announced; reading the text is optional",
+          "Long numbers, recharge tokens and balances are no longer read"
         ]
       },
       "file": "apps/voiceclock/voiceclock.apk",

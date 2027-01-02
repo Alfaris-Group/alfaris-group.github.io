@@ -55,7 +55,7 @@ public class NotifyReader extends NotificationListenerService {
 
     // ---- settings ----
     static boolean on(Context c) { return Clock.sp(c).getBoolean("nr_on", false); }
-    static boolean body(Context c) { return Clock.sp(c).getBoolean("nr_body", true); }
+    static boolean body(Context c) { return Clock.sp(c).getBoolean("nr_text", false); }
     static boolean hideCodes(Context c) { return Clock.sp(c).getBoolean("nr_codes", true); }
     static boolean onSilent(Context c) { return Clock.sp(c).getBoolean("nr_silent", false); }
     /** Minutes between repeats while the notification is still unread; 0 = read once. */
@@ -167,8 +167,8 @@ public class NotifyReader extends NotificationListenerService {
         boolean code = hideCodes(this) && Speech.secret(title + " " + text);
         boolean urgent = Speech.important(title + " " + text, vip(this));
         boolean show = body(this) && (!privateText(this) || headphones());
-        String msg = code ? Speech.secretNote(v) : show ? Speech.clean(text) : "";
-        String head = (urgent ? Speech.urgent(v) : "") + Speech.head(v, app, code ? "" : title);
+        String msg = !show ? "" : code ? Speech.secretNote(v) : Speech.clean(text);
+        String head = (urgent ? Speech.urgent(v) : "") + Speech.head(v, app, Speech.secret(title) ? "" : Speech.noNumbers(title));
         return new String[]{head, msg, code ? v : Speech.language(msg, v), urgent ? "1" : ""};
     }
 

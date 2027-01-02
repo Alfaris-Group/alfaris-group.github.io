@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 final class Speech {
     private static final Pattern NUMBER = Pattern.compile("\\p{Nd}(?:[ -]?\\p{Nd}){3,7}");
     private static final Pattern WORD = Pattern.compile(
-            "(?<![\\p{L}])(otp|code|pin|password|passcode|verification|vérification|mot de passe)(?![\\p{L}])|কোড|ওটিপি|পিন|পাসওয়ার্ড",
+            "(?<![\\p{L}])(otp|code|pin|password|passcode|verification|vérification|mot de passe|token|recharge|balance|solde)(?![\\p{L}])|কোড|ওটিপি|পিন|পাসওয়ার্ড|টোকেন|রিচার্জ|ব্যালেন্স",
             Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
     private static final Pattern LINK = Pattern.compile("https?://\\S+|www\\.\\S+");
     private static final Pattern FRENCH = Pattern.compile(
@@ -51,8 +51,13 @@ final class Speech {
 
     static boolean secret(String s) { return WORD.matcher(s).find() && NUMBER.matcher(s).find(); }
 
+    private static final Pattern LONG_NUMBER = Pattern.compile("\\+?\\p{Nd}(?:[ .-]?\\p{Nd}){5,}");
+
+    /** Phone numbers, tokens and references are not worth hearing. */
+    static String noNumbers(String s) { return LONG_NUMBER.matcher(s).replaceAll(" ").trim(); }
+
     static String clean(String s) {
-        s = LINK.matcher(s).replaceAll(" link ").trim();
+        s = noNumbers(LINK.matcher(s).replaceAll(" link "));
         return s.length() > 300 ? s.substring(0, 300) : s;
     }
 

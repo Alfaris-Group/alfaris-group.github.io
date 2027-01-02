@@ -33,7 +33,7 @@ import java.util.Map;
 
 public class MainActivity extends Activity {
     static final int BG = 0xFF0B3F30, CARD = 0xFF12503F, CARD2 = 0xFF1A5E4B, GOLD = 0xFFF2B632, INK = 0xFFF2F6F3, MUTE = 0xFFA9C4B9, DARK = 0xFF2B1D00;
-    static final String VER = "1.4.0", URL = "https://alfaris-group.github.io/";
+    static final String VER = "1.4.1", URL = "https://alfaris-group.github.io/";
     static final Map<String, String[]> S = new HashMap<>();
 
     static void s(String k, String bn, String fr, String en) { S.put(k, new String[]{bn, fr, en}); }
@@ -128,7 +128,7 @@ public class MainActivity extends Activity {
         s("nrinfo", "অ্যাপ তথ্য", "Infos de l'application", "App info");
         s("nrapps", "কোন কোন অ্যাপ পড়বে", "Choisir les applications", "Choose apps");
         s("nrnone", "এখনো কোনো অ্যাপ বাছা হয়নি", "Aucune application choisie", "No apps chosen yet");
-        s("nrbody", "মেসেজের লেখাও পড়বে (বন্ধ করলে শুধু কে পাঠিয়েছে বলবে)", "Lire aussi le texte (sinon seulement l'expéditeur)", "Read the message too (otherwise only the sender)");
+        s("nrbody", "মেসেজের ভেতরের লেখাও পড়বে (বন্ধ থাকলে শুধু কে পাঠিয়েছে বলবে)", "Lire aussi le texte (sinon seulement l'expéditeur)", "Read the message too (otherwise only the sender)");
         s("nrcode", "গোপন কোড (OTP/PIN) মুখে বলবে না", "Ne pas lire les codes secrets (OTP/PIN)", "Never read secret codes (OTP/PIN)");
         s("nrsil", "ফোন সাইলেন্টে থাকলেও পড়বে", "Lire même en mode silencieux", "Read even when the phone is silent");
         s("nrrep", "না দেখা পর্যন্ত কতক্ষণ পর পর আবার পড়বে", "Relire tant que non lue, toutes les", "Read again until seen, every");
@@ -718,7 +718,7 @@ public class MainActivity extends Activity {
         button(c, "📱  " + t("nrapps") + (n > 0 ? " (" + num(n) + ")" : ""), CARD2, INK, v -> pickApps());
         if (n == 0) c.addView(text(t("nrnone"), 13, 0xFFFFC46B, false));
         CheckBox b = check(c, t("nrbody"), NotifyReader.body(this));
-        b.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_body", y).apply());
+        b.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_text", y).apply());
         CheckBox k = check(c, t("nrcode"), NotifyReader.hideCodes(this));
         k.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_codes", y).apply());
         CheckBox s = check(c, t("nrsil"), NotifyReader.onSilent(this));
