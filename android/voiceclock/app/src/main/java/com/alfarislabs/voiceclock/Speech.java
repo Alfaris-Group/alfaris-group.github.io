@@ -29,6 +29,12 @@ final class Speech {
         return false;
     }
 
+    static String nothing(String v) {
+        if ("fr".equals(v)) return "Aucune notification non lue.";
+        if ("en".equals(v)) return "No unread notifications.";
+        return "না দেখা কোনো নোটিফিকেশন নেই।";
+    }
+
     static String urgent(String v) { return "fr".equals(v) ? "Important. " : "en".equals(v) ? "Important. " : "জরুরি। "; }
 
     static String count(String v, int n) {

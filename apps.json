@@ -226,20 +226,17 @@
         "fr": "Dit à voix haute l'heure, les prières, les rappels et les notifications des applications choisies, en bengali, français ou anglais. L'application n'utilise pas internet.",
         "en": "Speaks the time, prayers, reminders and notifications from the apps you choose, in Bengali, French or English. The app itself uses no internet."
       },
-      "version": "1.4.1",
+      "version": "1.4.2",
       "date": "2027-01-02",
       "changes": {
         "bn": [
-          "এখন শুধু কে পাঠিয়েছে বলে, ভেতরের লেখা চাইলে চালু করা যায়",
-          "লম্বা নম্বর, রিচার্জ টোকেন আর ব্যালেন্স মুখে বলে না"
+          "\"এখন পড়ো\" বোতাম: চাইলে তখনই ভেতরের লেখাসহ পড়ে, কুইক প্যানেলেও রাখা যায়"
         ],
         "fr": [
-          "Seul l'expéditeur est annoncé ; la lecture du texte reste possible",
-          "Les longs numéros, jetons de recharge et soldes ne sont plus lus"
+          "Bouton « Lire maintenant » : lit le texte à la demande, aussi dans les réglages rapides"
         ],
         "en": [
-          "Only the sender is announced; reading the text is optional",
-          "Long numbers, recharge tokens and balances are no longer read"
+          "\"Read now\" button: reads the text on demand, also as a Quick Settings tile"
         ]
       },
       "file": "apps/voiceclock/voiceclock.apk",

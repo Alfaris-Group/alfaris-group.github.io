@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">আলফারিস ভয়েস</string>
+    <string name="read_now">এখন পড়ো</string>
+    <string name="need_access">আগে অ্যাপ খুলে Notification access অনুমতি দাও</string>
 </resources>

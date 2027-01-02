@@ -77,6 +77,17 @@
         </service>
 
         <service
+            android:name=".ReadTile"
+            android:exported="true"
+            android:icon="@android:drawable/ic_lock_silent_mode_off"
+            android:label="@string/read_now"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+        <service
             android:name=".SpeakService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />

@@ -33,7 +33,7 @@ import java.util.Map;
 
 public class MainActivity extends Activity {
     static final int BG = 0xFF0B3F30, CARD = 0xFF12503F, CARD2 = 0xFF1A5E4B, GOLD = 0xFFF2B632, INK = 0xFFF2F6F3, MUTE = 0xFFA9C4B9, DARK = 0xFF2B1D00;
-    static final String VER = "1.4.1", URL = "https://alfaris-group.github.io/";
+    static final String VER = "1.4.2", URL = "https://alfaris-group.github.io/";
     static final Map<String, String[]> S = new HashMap<>();
 
     static void s(String k, String bn, String fr, String en) { S.put(k, new String[]{bn, fr, en}); }
@@ -141,6 +141,8 @@ public class MainActivity extends Activity {
         s("t3", "রিমাইন্ডার", "Rappels", "Reminders");
         s("t4", "আরও", "Plus", "More");
         s("nrnight", "রাতে ঘুমের সময় কিছু পড়বে না", "Ne rien lire la nuit", "Read nothing at night");
+        s("now", "▶  এখন পড়ো", "▶  Lire maintenant", "▶  Read now");
+        s("nowh", "না দেখা নোটিফিকেশন ভেতরের লেখাসহ পড়বে। আবার চাপলে থামবে। ফোনের কুইক প্যানেলে ✎ চেপে \"এখন পড়ো\" বোতামটা যোগ করলে অ্যাপ না খুলেই চাপতে পারবে।", "Lit les notifications non lues avec leur texte ; un second appui arrête. Ajoutez aussi le bouton aux réglages rapides.", "Reads unread notifications with their text; press again to stop. You can also add the button to Quick Settings.");
         s("smart", "স্মার্ট ফিচার", "Fonctions intelligentes", "Smart features");
         s("vip", "⭐ জরুরি নাম বা শব্দ", "⭐ Noms ou mots importants", "⭐ Important names or words");
         s("viph", "কমা দিয়ে লেখো (যেমন: অর্ডার, commande)। এগুলো থাকলে \"জরুরি\" বলে পড়বে, ঘড়ির সময়ের বাইরে বা ফোন সাইলেন্ট থাকলেও। রাতের নীরবতা আর কলের সময় পড়বে না।", "Séparés par des virgules. Annoncés comme importants, même hors des heures ou en silencieux, mais jamais la nuit ni en appel.", "Separate with commas. Read as important even outside hours or on silent, but never at night or during a call.");
@@ -714,6 +716,8 @@ public class MainActivity extends Activity {
                 try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) {}
             });
         }
+        button(c, t("now"), GOLD, DARK, v -> { if (NotifyReader.live != null) NotifyReader.live.readNow(); });
+        c.addView(text(t("nowh"), 12.5f, MUTE, false));
         int n = NotifyReader.apps(this).size();
         button(c, "📱  " + t("nrapps") + (n > 0 ? " (" + num(n) + ")" : ""), CARD2, INK, v -> pickApps());
         if (n == 0) c.addView(text(t("nrnone"), 13, 0xFFFFC46B, false));

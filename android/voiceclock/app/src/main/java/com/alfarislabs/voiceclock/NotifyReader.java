@@ -50,7 +50,7 @@ public class NotifyReader extends NotificationListenerService {
     final Map<String, Long> seen = new LinkedHashMap<>();
     int seq, last;
     long planned;
-    boolean loud;
+    boolean loud, speaking;
     AudioFocusRequest focus;
 
     // ---- settings ----
@@ -85,9 +85,7 @@ public class NotifyReader extends NotificationListenerService {
         NotifyReader r = live;
         if (r == null) return;
         r.cancelRepeat();
-        r.waiting.clear();
-        if (r.tts != null) r.tts.stop();
-        r.release();
+        r.silence();
     }
 
     @Override public void onListenerConnected() { live = this; plan(false); watchPower(); }
@@ -144,8 +142,10 @@ public class NotifyReader extends NotificationListenerService {
         if (unread().isEmpty()) cancelRepeat();
     }
 
-    boolean wanted(StatusBarNotification sbn) {
-        if (sbn == null || !on(this) || !apps(this).contains(sbn.getPackageName()) || sbn.getPackageName().equals(getPackageName())) return false;
+    boolean wanted(StatusBarNotification sbn) { return on(this) && chosen(sbn); }
+
+    boolean chosen(StatusBarNotification sbn) {
+        if (sbn == null || !apps(this).contains(sbn.getPackageName()) || sbn.getPackageName().equals(getPackageName())) return false;
         Notification n = sbn.getNotification();
         if (n == null || sbn.isOngoing() || (n.flags & (Notification.FLAG_GROUP_SUMMARY | Notification.FLAG_FOREGROUND_SERVICE)) != 0) return false;
         if (Notification.CATEGORY_CALL.equals(n.category) || Notification.CATEGORY_PROGRESS.equals(n.category)) return false;
@@ -154,7 +154,10 @@ public class NotifyReader extends NotificationListenerService {
     }
 
     /** {heading, message, message language} in the chosen privacy settings. */
-    String[] message(StatusBarNotification sbn) {
+    String[] message(StatusBarNotification sbn) { return message(sbn, false); }
+
+    /** asked = the user pressed "read now", so the text itself is read. */
+    String[] message(StatusBarNotification sbn, boolean asked) {
         Bundle x = sbn.getNotification().extras;
         String title = str(x.getCharSequence(Notification.EXTRA_TITLE));
         String text = str(x.getCharSequence(Notification.EXTRA_TEXT));
@@ -166,10 +169,10 @@ public class NotifyReader extends NotificationListenerService {
         String v = Clock.voice(this);
         boolean code = hideCodes(this) && Speech.secret(title + " " + text);
         boolean urgent = Speech.important(title + " " + text, vip(this));
-        boolean show = body(this) && (!privateText(this) || headphones());
+        boolean show = asked || (body(this) && (!privateText(this) || headphones()));
         String msg = !show ? "" : code ? Speech.secretNote(v) : Speech.clean(text);
         String head = (urgent ? Speech.urgent(v) : "") + Speech.head(v, app, Speech.secret(title) ? "" : Speech.noNumbers(title));
-        return new String[]{head, msg, code ? v : Speech.language(msg, v), urgent ? "1" : ""};
+        return new String[]{head, msg, code ? v : Speech.language(msg, v), urgent || asked ? "1" : ""};
     }
 
     void add(String[] m) {
@@ -185,6 +188,31 @@ public class NotifyReader extends NotificationListenerService {
             if (all != null) for (StatusBarNotification s : all) if (wanted(s)) out.add(s);
         } catch (Exception ignored) {}
         return out;
+    }
+
+    /** "Read now": the unread notifications with their text, whatever the hour. A second press stops. */
+    void readNow() {
+        if (speaking) { silence(); return; }
+        if (SpeakService.inCall(this)) return;
+        List<StatusBarNotification> left = new ArrayList<>();
+        try {
+            StatusBarNotification[] all = getActiveNotifications();
+            if (all != null) for (StatusBarNotification s : all) if (chosen(s)) left.add(s);
+        } catch (Exception ignored) {}
+        java.util.Collections.sort(left, (p, q) -> Long.compare(q.getPostTime(), p.getPostTime()));
+        wake();
+        waiting.clear();
+        if (left.isEmpty()) add(new String[]{Speech.nothing(Clock.voice(this)), "", Clock.voice(this), "1"});
+        // Newest first, ten at most.
+        for (StatusBarNotification s : left.subList(0, Math.min(10, left.size()))) add(message(s, true));
+        speaking = true;
+        start();
+    }
+
+    void silence() {
+        waiting.clear();
+        if (tts != null) tts.stop();
+        release();
     }
 
     PendingIntent alarm() {
@@ -261,6 +289,7 @@ public class NotifyReader extends NotificationListenerService {
         loud = onSilent(this);
         AudioManager mode = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         for (String[] m : waiting) if (!m[3].isEmpty() && mode != null && mode.getRingerMode() != AudioManager.RINGER_MODE_NORMAL) loud = true;
+        speaking = true;
         listenShake();
         AudioAttributes aa = new AudioAttributes.Builder().setUsage(loud ? AudioAttributes.USAGE_ALARM : AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
@@ -293,6 +322,7 @@ public class NotifyReader extends NotificationListenerService {
         AudioManager am = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
         if (Build.VERSION.SDK_INT >= 26 && am != null && focus != null) am.abandonAudioFocusRequest(focus);
         focus = null;
+        speaking = false;
         SensorManager sm = (SensorManager) getSystemService(Context.SENSOR_SERVICE);
         if (sm != null) sm.unregisterListener(shake);
     }
@@ -323,9 +353,7 @@ public class NotifyReader extends NotificationListenerService {
             long now = System.currentTimeMillis(), gap = now - firstJolt;
             if (gap > 150 && gap < 1000) {
                 firstJolt = 0;
-                waiting.clear();
-                if (tts != null) tts.stop();
-                release();
+                silence();
             } else if (gap >= 1000) firstJolt = now;
         }
         @Override public void onAccuracyChanged(Sensor s, int a) {}
