@@ -25,6 +25,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
 import android.provider.Settings;
+import android.provider.Telephony;
 import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import android.speech.tts.TextToSpeech;
@@ -67,6 +68,7 @@ public class NotifyReader extends NotificationListenerService {
     static boolean privateText(Context c) { return Clock.sp(c).getBoolean("nr_head", false); }
     static boolean shakeStops(Context c) { return Clock.sp(c).getBoolean("nr_shake", true); }
     static boolean battery(Context c) { return Clock.sp(c).getBoolean("nr_batt", false); }
+    static boolean onlyMessages(Context c) { return Clock.sp(c).getBoolean("nr_msg", true); }
     static Set<String> apps(Context c) { return new HashSet<>(Clock.sp(c).getStringSet("nr_apps", new HashSet<String>())); }
     static void setApps(Context c, Set<String> s) { Clock.sp(c).edit().putStringSet("nr_apps", s).apply(); }
 
@@ -150,7 +152,16 @@ public class NotifyReader extends NotificationListenerService {
         if (n == null || sbn.isOngoing() || (n.flags & (Notification.FLAG_GROUP_SUMMARY | Notification.FLAG_FOREGROUND_SERVICE)) != 0) return false;
         if (Notification.CATEGORY_CALL.equals(n.category) || Notification.CATEGORY_PROGRESS.equals(n.category)) return false;
         Bundle x = n.extras;
-        return x != null && !(str(x.getCharSequence(Notification.EXTRA_TITLE)).isEmpty() && str(x.getCharSequence(Notification.EXTRA_TEXT)).isEmpty());
+        if (x == null || (onlyMessages(this) && !isMessage(sbn))) return false;
+        return !(str(x.getCharSequence(Notification.EXTRA_TITLE)).isEmpty() && str(x.getCharSequence(Notification.EXTRA_TEXT)).isEmpty());
+    }
+
+    /** A chat or SMS, as opposed to offers, calls, downloads and the like. */
+    boolean isMessage(StatusBarNotification sbn) {
+        Notification n = sbn.getNotification();
+        if (Notification.CATEGORY_MESSAGE.equals(n.category) || n.extras.containsKey(Notification.EXTRA_MESSAGES)) return true;
+        // Some SMS apps do not label their notifications; promotions and errors still carry their own label.
+        return n.category == null && sbn.getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this));
     }
 
     /** {heading, message, message language} in the chosen privacy settings. */
@@ -171,7 +182,8 @@ public class NotifyReader extends NotificationListenerService {
         boolean urgent = Speech.important(title + " " + text, vip(this));
         boolean show = asked || (body(this) && (!privateText(this) || headphones()));
         String msg = !show ? "" : code ? Speech.secretNote(v) : Speech.clean(text);
-        String head = (urgent ? Speech.urgent(v) : "") + Speech.head(v, app, Speech.secret(title) ? "" : Speech.noNumbers(title));
+        String head = (urgent ? Speech.urgent(v) : "") + (isMessage(sbn) ? Speech.messageHead(v, app, Speech.secret(title) ? "" : Speech.sender(title))
+                : Speech.head(v, app, Speech.secret(title) ? "" : Speech.noNumbers(title)));
         return new String[]{head, msg, code ? v : Speech.language(msg, v), urgent || asked ? "1" : ""};
     }
 

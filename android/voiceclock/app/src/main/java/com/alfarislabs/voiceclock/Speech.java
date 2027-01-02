@@ -81,6 +81,17 @@ final class Speech {
         return "en";
     }
 
+    private static final Pattern UNREAD = Pattern.compile("\\(\\s*\\p{Nd}+\\s+(?:new\\s+|nouveaux\\s+)?(?:messages?|মেসেজ|টি)[^)]*\\)", Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
+
+    /** Chat titles such as "Family (4 messages): Karim" without the counter and long numbers. */
+    static String sender(String title) { return noNumbers(UNREAD.matcher(title).replaceAll("")).replaceAll("\\s+:", ":").trim(); }
+
+    static String messageHead(String v, String app, String from) {
+        if ("fr".equals(v)) return from.isEmpty() ? "Un message sur " + app + "." : from + " a envoyé un message sur " + app + ".";
+        if ("en".equals(v)) return from.isEmpty() ? "A message on " + app + "." : from + " sent a message on " + app + ".";
+        return from.isEmpty() ? app + " থেকে একটা মেসেজ এসেছে।" : app + " থেকে " + from + " মেসেজ পাঠিয়েছে।";
+    }
+
     static String head(String v, String app, String from) {
         if ("fr".equals(v)) return app + (from.isEmpty() ? "." : ", de " + from + ".");
         if ("en".equals(v)) return app + (from.isEmpty() ? "." : ", from " + from + ".");
