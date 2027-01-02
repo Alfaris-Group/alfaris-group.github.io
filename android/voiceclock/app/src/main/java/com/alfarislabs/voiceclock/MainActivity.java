@@ -33,14 +33,14 @@ import java.util.Map;
 
 public class MainActivity extends Activity {
     static final int BG = 0xFF0B3F30, CARD = 0xFF12503F, CARD2 = 0xFF1A5E4B, GOLD = 0xFFF2B632, INK = 0xFFF2F6F3, MUTE = 0xFFA9C4B9, DARK = 0xFF2B1D00;
-    static final String VER = "1.3.0", URL = "https://alfaris-group.github.io/";
+    static final String VER = "1.4.0", URL = "https://alfaris-group.github.io/";
     static final Map<String, String[]> S = new HashMap<>();
 
     static void s(String k, String bn, String fr, String en) { S.put(k, new String[]{bn, fr, en}); }
 
     static {
-        s("app", "কথা বলা ঘড়ি", "Horloge parlante", "Talking Clock");
-        s("sub", "নির্দিষ্ট সময় পর পর মুখে সময় বলে দেয়", "Annonce l'heure à voix haute à intervalles réguliers", "Speaks the time aloud at regular intervals");
+        s("app", "আলফারিস ভয়েস", "Alfaris Voice", "Alfaris Voice");
+        s("sub", "সময়, নামাজ, রিমাইন্ডার আর নোটিফিকেশন মুখে বলে দেয়", "Dit à voix haute l'heure, les prières, les rappels et les notifications", "Speaks the time, prayers, reminders and notifications");
         s("on", "চালু আছে — ছুঁয়ে বন্ধ করুন", "Activée — touchez pour arrêter", "On — tap to turn off");
         s("off", "বন্ধ আছে — ছুঁয়ে চালু করুন", "Désactivée — touchez pour activer", "Off — tap to turn on");
         s("next", "পরের ঘোষণা:", "Prochaine annonce :", "Next announcement:");
@@ -67,9 +67,9 @@ public class MainActivity extends Activity {
         s("about", "অ্যাপ সম্পর্কে", "À propos de l'application", "About the app");
         s("tag", "আন্তরিকতায় গড়া উপকারী অ্যাপ", "Des applications utiles, faites avec soin", "Useful apps made with care");
         s("fd", "প্রতিষ্ঠাতা: সালেহ আহমেদ", "Fondateur : Saleh Ahmed", "Founder: Saleh Ahmed");
-        s("desc", "কাজের মাঝেও সময়ের খেয়াল রাখতে: আপনার বাছাই করা বিরতিতে ঘড়ি মুখে সময় বলে দেবে — বাংলা, ফরাসি বা ইংরেজিতে। ইন্টারনেট লাগে না।",
-          "Pour garder l'heure en tête pendant le travail : l'horloge annonce l'heure à l'intervalle choisi, en bengali, français ou anglais. Sans internet.",
-          "Keep track of time while you work: the clock speaks the time at the interval you choose, in Bengali, French or English. No internet needed.");
+        s("desc", "কাজের মাঝে ফোন হাতে না নিয়েই সব শুনুন: সময়, নামাজ, রিমাইন্ডার আর বাছাই করা অ্যাপের নোটিফিকেশন, বাংলা, ফরাসি বা ইংরেজিতে। অ্যাপটা নিজে ইন্টারনেট ব্যবহার করে না।",
+          "Écoutez sans prendre le téléphone : l'heure, les prières, les rappels et les notifications des applications choisies, en bengali, français ou anglais. L'application n'utilise pas internet.",
+          "Hear it without picking up your phone: time, prayers, reminders and notifications from the apps you choose, in Bengali, French or English. The app itself uses no internet.");
         s("share", "↗  শেয়ার", "↗  Partager", "↗  Share");
         s("mute1", "১ ঘণ্টা চুপ", "Silence 1 h", "Quiet 1 hour");
         s("mute2", "আজ আর না", "Plus aujourd'hui", "Not today");
@@ -119,6 +119,35 @@ public class MainActivity extends Activity {
         s("del", "মুছে ফেলবেন?", "Supprimer ?", "Delete?");
         s("past", "সময় পেরিয়ে গেছে — ভবিষ্যতের সময় দিন", "Heure passée — choisissez une heure future", "That time has passed — pick a future time");
         s("yes", "হ্যাঁ", "Oui", "Yes");
+        s("nr", "নোটিফিকেশন পড়ে শোনাও", "Lecture des notifications", "Read notifications aloud");
+        s("nrd", "শুধু তোমার বেছে নেওয়া অ্যাপের নোটিফিকেশন পড়বে। ওপরের ঘড়ির দিন ও সময়ের ভেতরে, আর কল চলাকালে চুপ থাকবে।", "Seules les applications choisies sont lues, aux jours et heures de l'horloge. Silence pendant les appels.", "Only the apps you pick are read, within the clock's days and hours. Silent during calls.");
+        s("nron", "পড়া চালু আছে — ছুঁয়ে বন্ধ করুন", "Lecture activée — touchez pour arrêter", "Reading on — tap to turn off");
+        s("nroff", "পড়া বন্ধ আছে — ছুঁয়ে চালু করুন", "Lecture désactivée — touchez pour activer", "Reading off — tap to turn on");
+        s("nracc", "অনুমতি দিন: নোটিফিকেশন অ্যাক্সেস", "Autoriser l'accès aux notifications", "Allow notification access");
+        s("nrhelp", "যদি বোতামটা ঝাপসা থাকে বা \"Restricted setting\" লেখা আসে: নিচের \"অ্যাপ তথ্য\" খুলে ওপরের ⋮ চাপো, \"Allow restricted settings\" দাও, তারপর আবার অনুমতি দাও।", "Si l'accès est grisé : ouvrez les infos de l'appli, menu ⋮, « Autoriser les paramètres restreints », puis réessayez.", "If access is greyed out: open App info, tap ⋮, choose Allow restricted settings, then try again.");
+        s("nrinfo", "অ্যাপ তথ্য", "Infos de l'application", "App info");
+        s("nrapps", "কোন কোন অ্যাপ পড়বে", "Choisir les applications", "Choose apps");
+        s("nrnone", "এখনো কোনো অ্যাপ বাছা হয়নি", "Aucune application choisie", "No apps chosen yet");
+        s("nrbody", "মেসেজের লেখাও পড়বে (বন্ধ করলে শুধু কে পাঠিয়েছে বলবে)", "Lire aussi le texte (sinon seulement l'expéditeur)", "Read the message too (otherwise only the sender)");
+        s("nrcode", "গোপন কোড (OTP/PIN) মুখে বলবে না", "Ne pas lire les codes secrets (OTP/PIN)", "Never read secret codes (OTP/PIN)");
+        s("nrsil", "ফোন সাইলেন্টে থাকলেও পড়বে", "Lire même en mode silencieux", "Read even when the phone is silent");
+        s("nrrep", "না দেখা পর্যন্ত কতক্ষণ পর পর আবার পড়বে", "Relire tant que non lue, toutes les", "Read again until seen, every");
+        s("nr1", "একবারই", "Une fois", "Once");
+        s("nrq", "কত মিনিট পর পর আবার পড়বে? (১ – ৭২০)", "Relire toutes les combien de minutes ? (1 – 720)", "Read again every how many minutes? (1 – 720)");
+        s("nrrepn", "নোটিফিকেশন দেখে ফেললে বা সরিয়ে দিলে আর পড়বে না। ফোন অনেকক্ষণ স্ক্রিন বন্ধ থাকলে ১০ মিনিটের কম বিরতি একটু দেরি হতে পারে।", "La relecture s'arrête dès que la notification disparaît. Écran éteint longtemps, un intervalle court peut être retardé.", "Repeating stops once the notification is gone. With the screen off for long, short intervals may be delayed.");
+        s("t0", "ঘড়ি", "Horloge", "Clock");
+        s("t1", "নোটিফিকেশন", "Alertes", "Alerts");
+        s("t2", "নামাজ", "Prière", "Prayer");
+        s("t3", "রিমাইন্ডার", "Rappels", "Reminders");
+        s("t4", "আরও", "Plus", "More");
+        s("nrnight", "রাতে ঘুমের সময় কিছু পড়বে না", "Ne rien lire la nuit", "Read nothing at night");
+        s("smart", "স্মার্ট ফিচার", "Fonctions intelligentes", "Smart features");
+        s("vip", "⭐ জরুরি নাম বা শব্দ", "⭐ Noms ou mots importants", "⭐ Important names or words");
+        s("viph", "কমা দিয়ে লেখো (যেমন: অর্ডার, commande)। এগুলো থাকলে \"জরুরি\" বলে পড়বে, ঘড়ির সময়ের বাইরে বা ফোন সাইলেন্ট থাকলেও। রাতের নীরবতা আর কলের সময় পড়বে না।", "Séparés par des virgules. Annoncés comme importants, même hors des heures ou en silencieux, mais jamais la nuit ni en appel.", "Separate with commas. Read as important even outside hours or on silent, but never at night or during a call.");
+        s("nrhead", "হেডফোন/ব্লুটুথ না থাকলে লেখা পড়বে না, শুধু কে পাঠিয়েছে", "Sans casque, dire seulement l'expéditeur", "Without headphones, say only the sender");
+        s("nrshake", "ফোন ঝাঁকালে পড়া থামবে", "Secouer pour arrêter", "Shake to stop reading");
+        s("nrbatt", "ব্যাটারি ২০% হলে আর ফুল চার্জ হলে জানাবে", "Annoncer batterie faible (20 %) et pleine", "Say when battery is low (20%) or full");
+        s("nrstop", "■  পড়া থামাও", "■  Arrêter la lecture", "■  Stop reading");
         s("pray", "নামাজের ওয়াক্ত", "Heures de prière", "Prayer times");
         s("prayd", "ওয়াক্ত শুরু হলে আর শেষ হওয়ার আগে মুখে জানিয়ে দেবে। ইন্টারনেট লাগে না।", "Annonce vocale au début de chaque prière et avant sa fin. Sans internet.", "Voice alerts when each prayer starts and before it ends. No internet needed.");
         s("pon", "নামাজের রিমাইন্ডার চালু — ছুঁয়ে বন্ধ করুন", "Rappels de prière activés — touchez pour arrêter", "Prayer alerts on — tap to turn off");
@@ -176,7 +205,7 @@ public class MainActivity extends Activity {
         checkVoice();
     }
 
-    @Override protected void onResume() { super.onResume(); h.post(tick); if (Clock.on(this)) Clock.schedule(this); Prayer.schedule(this); }
+    @Override protected void onResume() { super.onResume(); if (clock != null) build(); h.post(tick); if (Clock.on(this)) Clock.schedule(this); Prayer.schedule(this); }
     @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
     @Override protected void onDestroy() { if (tts != null) tts.shutdown(); super.onDestroy(); }
 
@@ -263,8 +292,17 @@ public class MainActivity extends Activity {
         Clock.schedule(this);
     }
 
+    int tab, shownTab;
+    ScrollView page;
+    ClockFace face;
+    TextView dateTv;
+
     void build() {
+        final int keep = page != null && shownTab == tab ? page.getScrollY() : 0;
+        shownTab = tab;
+        clock = null; nextTv = null; prayTv = null; face = null; dateTv = null;
         ScrollView sv = new ScrollView(this);
+        page = sv;
         sv.setBackgroundColor(BG);
         sv.setFillViewport(true);
         LinearLayout root = new LinearLayout(this);
@@ -291,11 +329,22 @@ public class MainActivity extends Activity {
         }
         root.addView(text(t("sub"), 14, MUTE, false));
 
+        if (tab == 0) {
         // Big clock + on/off
         LinearLayout c0 = card(root);
+        GradientDrawable hero = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{0xFF1F7259, CARD});
+        hero.setCornerRadius(dp(28));
+        c0.setBackground(hero);
+        face = new ClockFace(this);
+        LinearLayout.LayoutParams fl = new LinearLayout.LayoutParams(dp(190), dp(190));
+        fl.gravity = Gravity.CENTER_HORIZONTAL;
+        c0.addView(face, fl);
         clock = text("", 44, INK, true);
         clock.setGravity(Gravity.CENTER);
         c0.addView(clock);
+        dateTv = text("", 15, GOLD, false);
+        dateTv.setGravity(Gravity.CENTER);
+        c0.addView(dateTv);
         nextTv = text("", 15, MUTE, false);
         nextTv.setGravity(Gravity.CENTER);
         c0.addView(nextTv);
@@ -405,8 +454,12 @@ public class MainActivity extends Activity {
 
         if (Build.VERSION.SDK_INT >= 24) { TextView tp = text("💡 " + t("tile"), 13, MUTE, false); tp.setPadding(dp(4), dp(10), dp(4), 0); root.addView(tp); }
 
-        prayerCard(root);
+        }
 
+        if (tab == 1) notifyCard(root);
+        if (tab == 2) prayerCard(root);
+
+        if (tab == 3) {
         // Reminders
         LinearLayout c4 = card(root);
         c4.addView(text("🔔  " + t("rem"), 17, INK, true));
@@ -445,6 +498,9 @@ public class MainActivity extends Activity {
             try { startActivityForResult(i, 42); } catch (Exception ignored) {}
         });
 
+        }
+
+        if (tab == 4) {
         // Battery
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
         if (Build.VERSION.SDK_INT >= 23 && pm != null && !pm.isIgnoringBatteryOptimizations(getPackageName())) {
@@ -484,8 +540,28 @@ public class MainActivity extends Activity {
         cp.setGravity(Gravity.CENTER);
         cp.setPadding(0, dp(16), 0, 0);
         root.addView(cp);
+        }
 
-        setContentView(sv);
+        LinearLayout frame = new LinearLayout(this);
+        frame.setOrientation(LinearLayout.VERTICAL);
+        frame.setBackgroundColor(BG);
+        frame.addView(sv, new LinearLayout.LayoutParams(-1, 0, 1));
+        LinearLayout nav = new LinearLayout(this);
+        nav.setBackgroundColor(CARD);
+        nav.setPadding(dp(4), dp(6), dp(4), dp(6));
+        String[] icons = {"🕒", "📩", "🕌", "🔔", "⚙"};
+        for (int i = 0; i < 5; i++) {
+            final int k = i;
+            TextView item = text(icons[i] + "\n" + t("t" + i), 11, i == tab ? DARK : INK, i == tab);
+            item.setGravity(Gravity.CENTER);
+            item.setPadding(0, dp(6), 0, dp(6));
+            if (i == tab) item.setBackground(round(GOLD, 14));
+            item.setOnClickListener(v -> { tab = k; build(); });
+            nav.addView(item, new LinearLayout.LayoutParams(0, -2, 1));
+        }
+        frame.addView(nav, new LinearLayout.LayoutParams(-1, -2));
+        setContentView(frame);
+        sv.post(() -> sv.scrollTo(0, keep));
         updateClock();
     }
 
@@ -502,14 +578,16 @@ public class MainActivity extends Activity {
     }
 
     void updateClock() {
+        updatePray();
         if (clock == null) return;
         Calendar n = Calendar.getInstance();
+        face.invalidate();
+        dateTv.setText(when(n.getTimeInMillis()).split(" · ")[0]);
         clock.setText(Clock.display(Clock.ui(this), n.get(Calendar.HOUR_OF_DAY), n.get(Calendar.MINUTE)));
         if (Clock.on(this)) {
             Calendar k = Clock.nextSpoken(this);
             nextTv.setText(t("next") + " " + Clock.display(Clock.ui(this), k.get(Calendar.HOUR_OF_DAY), k.get(Calendar.MINUTE)));
         } else nextTv.setText("");
-        updatePray();
     }
 
     String hmMs(long ms) {
@@ -612,6 +690,112 @@ public class MainActivity extends Activity {
         nt.setPadding(0, dp(10), 0, 0);
         c.addView(nt);
         updatePray();
+    }
+
+    void notifyCard(LinearLayout root) {
+        LinearLayout c = card(root);
+        c.addView(text("📩  " + t("nr"), 17, INK, true));
+        c.addView(text(t("nrd"), 13, MUTE, false));
+        final boolean on = NotifyReader.on(this);
+        button(c, on ? t("nron") : t("nroff"), on ? GOLD : CARD2, on ? DARK : INK, v -> {
+            sp.edit().putBoolean("nr_on", !NotifyReader.on(this)).apply();
+            if (NotifyReader.on(this)) askNotify(); else NotifyReader.hush();
+            build();
+        });
+        if (!on) return;
+        if (!NotifyReader.allowed(this)) {
+            button(c, "🔓  " + t("nracc"), GOLD, DARK, v -> {
+                try { startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS")); } catch (Exception ignored) {}
+            });
+            TextView help = text(t("nrhelp"), 13, 0xFFFFC46B, false);
+            help.setPadding(0, dp(8), 0, 0);
+            c.addView(help);
+            button(c, "ⓘ  " + t("nrinfo"), CARD2, INK, v -> {
+                try { startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()))); } catch (Exception ignored) {}
+            });
+        }
+        int n = NotifyReader.apps(this).size();
+        button(c, "📱  " + t("nrapps") + (n > 0 ? " (" + num(n) + ")" : ""), CARD2, INK, v -> pickApps());
+        if (n == 0) c.addView(text(t("nrnone"), 13, 0xFFFFC46B, false));
+        CheckBox b = check(c, t("nrbody"), NotifyReader.body(this));
+        b.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_body", y).apply());
+        CheckBox k = check(c, t("nrcode"), NotifyReader.hideCodes(this));
+        k.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_codes", y).apply());
+        CheckBox s = check(c, t("nrsil"), NotifyReader.onSilent(this));
+        s.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_silent", y).apply());
+        CheckBox night = check(c, t("nrnight"), NotifyReader.night(this));
+        night.setOnCheckedChangeListener((x, y) -> { sp.edit().putBoolean("nr_night", y).apply(); build(); });
+        if (NotifyReader.night(this)) {
+            LinearLayout nr = row(c);
+            chip(nr, t("from") + "  " + hm(NotifyReader.nightFrom(this)), false, v -> pickTime("nr_nf"));
+            chip(nr, t("to") + "  " + hm(NotifyReader.nightTo(this)), false, v -> pickTime("nr_nt"));
+        }
+        c.addView(label(t("nrrep")));
+        int ev = NotifyReader.every(this);
+        int[] presets = {0, 2, 5, 10, 15, 30, 60};
+        LinearLayout p1 = row(c), p2 = row(c);
+        boolean found = false;
+        for (int i = 0; i < presets.length; i++) {
+            final int m = presets[i];
+            if (m == ev) found = true;
+            chip(i < 4 ? p1 : p2, m == 0 ? t("nr1") : num(m) + " " + t("min"), m == ev, v -> setRepeat(m));
+        }
+        chip(p2, found ? t("own") : num(ev) + " " + t("min") + " ✎", !found, v -> {
+            final EditText e = new EditText(this);
+            e.setInputType(InputType.TYPE_CLASS_NUMBER);
+            new AlertDialog.Builder(this).setTitle(t("nrq")).setView(e)
+                    .setPositiveButton(t("ok"), (d, w) -> {
+                        try { setRepeat(Math.max(1, Math.min(720, Integer.parseInt(e.getText().toString().trim())))); }
+                        catch (Exception ignored) {}
+                    })
+                    .setNegativeButton(t("cancel"), null).show();
+        });
+        c.addView(text(t("nrrepn"), 12.5f, MUTE, false));
+        TextView sh = text("✨ " + t("smart"), 15, GOLD, true);
+        sh.setPadding(0, dp(14), 0, 0);
+        c.addView(sh);
+        String vip = NotifyReader.vip(this);
+        button(c, t("vip") + (vip.isEmpty() ? "" : ": " + vip), CARD2, INK, v -> {
+            final EditText e = new EditText(this);
+            e.setText(NotifyReader.vip(this));
+            new AlertDialog.Builder(this).setTitle(t("vip")).setMessage(t("viph")).setView(e)
+                    .setPositiveButton(t("ok"), (d, w) -> { sp.edit().putString("nr_vip", e.getText().toString().trim()).apply(); build(); })
+                    .setNegativeButton(t("cancel"), null).show();
+        });
+        CheckBox hp = check(c, t("nrhead"), NotifyReader.privateText(this));
+        hp.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_head", y).apply());
+        CheckBox sk = check(c, t("nrshake"), NotifyReader.shakeStops(this));
+        sk.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_shake", y).apply());
+        CheckBox bt = check(c, t("nrbatt"), NotifyReader.battery(this));
+        bt.setOnCheckedChangeListener((x, y) -> sp.edit().putBoolean("nr_batt", y).apply());
+        button(c, t("nrstop"), CARD2, INK, v -> NotifyReader.hush());
+    }
+
+    void setRepeat(int minutes) {
+        sp.edit().putInt("nr_rep", minutes).apply();
+        if (NotifyReader.live != null) { NotifyReader.live.cancelRepeat(); NotifyReader.live.plan(true); }
+        build();
+    }
+
+    /** Checklist of launchable apps; chosen ones first. */
+    void pickApps() {
+        android.content.pm.PackageManager pm = getPackageManager();
+        final java.util.Set<String> chosen = NotifyReader.apps(this);
+        final Map<String, String> names = new HashMap<>();
+        for (android.content.pm.ResolveInfo r : pm.queryIntentActivities(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
+            String p = r.activityInfo.packageName;
+            if (!p.equals(getPackageName())) names.put(p, r.activityInfo.applicationInfo.loadLabel(pm).toString());
+        }
+        final java.util.List<String> list = new java.util.ArrayList<>(names.keySet());
+        java.util.Collections.sort(list, (a, b) -> chosen.contains(a) != chosen.contains(b)
+                ? (chosen.contains(a) ? -1 : 1) : names.get(a).compareToIgnoreCase(names.get(b)));
+        CharSequence[] items = new CharSequence[list.size()];
+        boolean[] on = new boolean[list.size()];
+        for (int i = 0; i < list.size(); i++) { items[i] = names.get(list.get(i)); on[i] = chosen.contains(list.get(i)); }
+        new AlertDialog.Builder(this).setTitle(t("nrapps"))
+                .setMultiChoiceItems(items, on, (d, i, x) -> { if (x) chosen.add(list.get(i)); else chosen.remove(list.get(i)); })
+                .setPositiveButton(t("ok"), (d, w) -> { NotifyReader.setApps(this, chosen); build(); })
+                .setNegativeButton(t("cancel"), null).show();
     }
 
     void testPrayer() {
@@ -800,7 +984,8 @@ public class MainActivity extends Activity {
     }
 
     void pickTime(final String key) {
-        int m = "from".equals(key) ? Clock.from(this) : Clock.to(this);
+        int m = "nr_nf".equals(key) ? NotifyReader.nightFrom(this) : "nr_nt".equals(key) ? NotifyReader.nightTo(this)
+                : "from".equals(key) ? Clock.from(this) : Clock.to(this);
         new TimePickerDialog(this, (tp, hh, mm) -> { set(key, hh * 60 + mm); build(); }, m / 60, m % 60, !"en".equals(Clock.ui(this)) && !"bn".equals(Clock.ui(this))).show();
     }
 
