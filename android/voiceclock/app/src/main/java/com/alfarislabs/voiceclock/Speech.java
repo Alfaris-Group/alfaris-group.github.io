@@ -92,6 +92,23 @@ final class Speech {
         return from.isEmpty() ? app + " থেকে একটা মেসেজ এসেছে।" : app + " থেকে " + from + " মেসেজ পাঠিয়েছে।";
     }
 
+    static boolean missedCall(String s) {
+        String t = s.toLowerCase(Locale.ROOT);
+        return (t.contains("missed") && t.contains("call")) || (t.contains("appel") && t.contains("manqué")) || t.contains("মিসড কল") || t.contains("মিস কল");
+    }
+
+    static String callHead(String v, String app, String from) {
+        if ("fr".equals(v)) return "Appel manqué sur " + app + (from.isEmpty() ? "." : ", de " + from + ".");
+        if ("en".equals(v)) return "Missed call on " + app + (from.isEmpty() ? "." : " from " + from + ".");
+        return app + " এ মিসড কল" + (from.isEmpty() ? "।" : ", " + from + "।");
+    }
+
+    static String mailHead(String v, String app, String from) {
+        if ("fr".equals(v)) return "E-mail sur " + app + (from.isEmpty() ? "." : ", de " + from + ".");
+        if ("en".equals(v)) return "Email on " + app + (from.isEmpty() ? "." : " from " + from + ".");
+        return app + " এ ইমেইল এসেছে" + (from.isEmpty() ? "।" : ", " + from + "।");
+    }
+
     static String head(String v, String app, String from) {
         if ("fr".equals(v)) return app + (from.isEmpty() ? "." : ", de " + from + ".");
         if ("en".equals(v)) return app + (from.isEmpty() ? "." : ", from " + from + ".");

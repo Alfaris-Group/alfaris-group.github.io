@@ -30,6 +30,7 @@ import android.service.notification.NotificationListenerService;
 import android.service.notification.StatusBarNotification;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
+import android.telecom.TelecomManager;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -68,7 +69,9 @@ public class NotifyReader extends NotificationListenerService {
     static boolean privateText(Context c) { return Clock.sp(c).getBoolean("nr_head", false); }
     static boolean shakeStops(Context c) { return Clock.sp(c).getBoolean("nr_shake", true); }
     static boolean battery(Context c) { return Clock.sp(c).getBoolean("nr_batt", false); }
-    static boolean onlyMessages(Context c) { return Clock.sp(c).getBoolean("nr_msg", true); }
+    static final int CHAT = 0, CALL = 1, MAIL = 2, OTHER = 3;
+    static final String[] KIND_KEY = {"nr_chat", "nr_call", "nr_mail", "nr_other"};
+    static boolean reads(Context c, int kind) { return Clock.sp(c).getBoolean(KIND_KEY[kind], kind <= CALL); }
     static Set<String> apps(Context c) { return new HashSet<>(Clock.sp(c).getStringSet("nr_apps", new HashSet<String>())); }
     static void setApps(Context c, Set<String> s) { Clock.sp(c).edit().putStringSet("nr_apps", s).apply(); }
 
@@ -147,21 +150,37 @@ public class NotifyReader extends NotificationListenerService {
     boolean wanted(StatusBarNotification sbn) { return on(this) && chosen(sbn); }
 
     boolean chosen(StatusBarNotification sbn) {
-        if (sbn == null || !apps(this).contains(sbn.getPackageName()) || sbn.getPackageName().equals(getPackageName())) return false;
+        if (sbn == null || sbn.getPackageName().equals(getPackageName())) return false;
         Notification n = sbn.getNotification();
         if (n == null || sbn.isOngoing() || (n.flags & (Notification.FLAG_GROUP_SUMMARY | Notification.FLAG_FOREGROUND_SERVICE)) != 0) return false;
         if (Notification.CATEGORY_CALL.equals(n.category) || Notification.CATEGORY_PROGRESS.equals(n.category)) return false;
         Bundle x = n.extras;
-        if (x == null || (onlyMessages(this) && !isMessage(sbn))) return false;
+        if (x == null) return false;
+        int k = kind(sbn);
+        if (!reads(this, k) || !(apps(this).contains(sbn.getPackageName()) || (k == CALL && phoneApp(sbn.getPackageName())))) return false;
         return !(str(x.getCharSequence(Notification.EXTRA_TITLE)).isEmpty() && str(x.getCharSequence(Notification.EXTRA_TEXT)).isEmpty());
     }
 
-    /** A chat or SMS, as opposed to offers, calls, downloads and the like. */
-    boolean isMessage(StatusBarNotification sbn) {
+    /** Chat or SMS, missed call, e-mail, or anything else. */
+    int kind(StatusBarNotification sbn) {
         Notification n = sbn.getNotification();
-        if (Notification.CATEGORY_MESSAGE.equals(n.category) || n.extras.containsKey(Notification.EXTRA_MESSAGES)) return true;
-        // Some SMS apps do not label their notifications; promotions and errors still carry their own label.
-        return n.category == null && sbn.getPackageName().equals(Telephony.Sms.getDefaultSmsPackage(this));
+        Bundle x = n.extras;
+        String pkg = sbn.getPackageName();
+        if ("missed_call".equals(n.category)) return CALL;
+        if (Notification.CATEGORY_MESSAGE.equals(n.category) || x.containsKey(Notification.EXTRA_MESSAGES)) return CHAT;
+        if (Speech.missedCall(str(x.getCharSequence(Notification.EXTRA_TITLE)) + " " + str(x.getCharSequence(Notification.EXTRA_TEXT)))) return CALL;
+        if (Notification.CATEGORY_EMAIL.equals(n.category) || pkg.equals("com.google.android.gm")
+                || pkg.equals("com.samsung.android.email.provider") || pkg.equals("com.microsoft.office.outlook")) return MAIL;
+        // Some SMS apps do not label their notifications.
+        if (n.category == null && pkg.equals(Telephony.Sms.getDefaultSmsPackage(this))) return CHAT;
+        return OTHER;
+    }
+
+    /** The phone's own missed-call notice; some phones post it from a hidden system app, so it needs no ticking. */
+    boolean phoneApp(String pkg) {
+        if (pkg.equals("com.android.server.telecom")) return true;
+        TelecomManager tm = (TelecomManager) getSystemService(Context.TELECOM_SERVICE);
+        return tm != null && pkg.equals(tm.getDefaultDialerPackage());
     }
 
     /** {heading, message, message language} in the chosen privacy settings. */
@@ -182,8 +201,15 @@ public class NotifyReader extends NotificationListenerService {
         boolean urgent = Speech.important(title + " " + text, vip(this));
         boolean show = asked || (body(this) && (!privateText(this) || headphones()));
         String msg = !show ? "" : code ? Speech.secretNote(v) : Speech.clean(text);
-        String head = (urgent ? Speech.urgent(v) : "") + (isMessage(sbn) ? Speech.messageHead(v, app, Speech.secret(title) ? "" : Speech.sender(title))
-                : Speech.head(v, app, Speech.secret(title) ? "" : Speech.noNumbers(title)));
+        int k = kind(sbn);
+        String from = Speech.secret(title) ? "" : Speech.sender(title);
+        if (k == CALL) {
+            // Phones put "Missed call" in the title and the caller in the text; chat apps do the opposite.
+            if (Speech.missedCall(title)) from = Speech.missedCall(text) ? "" : Speech.sender(text);
+            msg = "";
+        }
+        String head = (urgent ? Speech.urgent(v) : "") + (k == CHAT ? Speech.messageHead(v, app, from)
+                : k == CALL ? Speech.callHead(v, app, from) : k == MAIL ? Speech.mailHead(v, app, from) : Speech.head(v, app, from));
         return new String[]{head, msg, code ? v : Speech.language(msg, v), urgent || asked ? "1" : ""};
     }
 

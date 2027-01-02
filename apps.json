@@ -226,17 +226,17 @@
         "fr": "Dit à voix haute l'heure, les prières, les rappels et les notifications des applications choisies, en bengali, français ou anglais. L'application n'utilise pas internet.",
         "en": "Speaks the time, prayers, reminders and notifications from the apps you choose, in Bengali, French or English. The app itself uses no internet."
       },
-      "version": "1.4.3",
+      "version": "1.4.4",
       "date": "2027-01-02",
       "changes": {
         "bn": [
-          "এখন শুধু মেসেজ (চ্যাট আর SMS) জানায়: কোন অ্যাপ থেকে কে পাঠিয়েছে"
+          "কী কী জানাবে তা আলাদা করে বাছা যায়: মেসেজ, মিসড কল, ইমেইল, অন্যান্য"
         ],
         "fr": [
-          "Seuls les messages (discussions et SMS) sont annoncés : qui et sur quelle application"
+          "Choix séparé : messages, appels manqués, e-mails, autres"
         ],
         "en": [
-          "Only messages (chats and SMS) are announced: who and on which app"
+          "Choose separately: messages, missed calls, emails, other notifications"
         ]
       },
       "file": "apps/voiceclock/voiceclock.apk",
